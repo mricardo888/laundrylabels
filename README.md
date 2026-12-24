@@ -29,7 +29,7 @@ After cloning, the reader needs the bundled model:
 
 ```sh
 gh release download models-2026-12-23 --pattern bundled-model.zip
-unzip bundled-model.zip -d src/carelabel_reader/assets
+unzip -o bundled-model.zip -d src/carelabel_reader/assets
 ```
 
 The web photos belong to their photographers, and some licenses forbid commercial use or changes (see [`sources.json`](data/realworld/sources.json)). Remove `data.zip` and `web-photos.zip` from the release before making this repository public.
