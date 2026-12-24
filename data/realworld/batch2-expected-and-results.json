@@ -1,0 +1,992 @@
+{
+ "rw15.jpg": {
+  "expected": [
+   "do_not_wash",
+   "do_not_bleach",
+   "do_not_tumble_dry",
+   "do_not_iron",
+   "do_not_dry_clean",
+   "do_not_wash",
+   "do_not_bleach",
+   "do_not_tumble_dry",
+   "do_not_iron",
+   "do_not_dry_clean",
+   "do_not_wash",
+   "do_not_bleach",
+   "do_not_tumble_dry",
+   "do_not_iron",
+   "do_not_dry_clean"
+  ],
+  "detected": [
+   {
+    "id": "do_not_dry_clean",
+    "score": 0.542,
+    "box_xyxy": [
+     453,
+     197,
+     538,
+     275
+    ]
+   },
+   {
+    "id": "do_not_bleach",
+    "score": 0.787,
+    "box_xyxy": [
+     128,
+     199,
+     216,
+     272
+    ]
+   },
+   {
+    "id": "do_not_wash",
+    "score": 0.809,
+    "box_xyxy": [
+     25,
+     305,
+     109,
+     373
+    ]
+   },
+   {
+    "id": "do_not_bleach",
+    "score": 0.729,
+    "box_xyxy": [
+     135,
+     307,
+     220,
+     374
+    ]
+   },
+   {
+    "id": "do_not_iron",
+    "score": 0.616,
+    "box_xyxy": [
+     354,
+     308,
+     436,
+     373
+    ]
+   },
+   {
+    "id": "do_not_dry_clean",
+    "score": 0.63,
+    "box_xyxy": [
+     461,
+     308,
+     545,
+     369
+    ]
+   },
+   {
+    "id": "do_not_tumble_dry",
+    "score": 0.649,
+    "box_xyxy": [
+     246,
+     309,
+     327,
+     370
+    ]
+   },
+   {
+    "id": "do_not_tumble_dry",
+    "score": 0.557,
+    "box_xyxy": [
+     461,
+     399,
+     545,
+     480
+    ]
+   },
+   {
+    "id": "do_not_iron",
+    "score": 0.741,
+    "box_xyxy": [
+     235,
+     409,
+     338,
+     492
+    ]
+   },
+   {
+    "id": "do_not_wash",
+    "score": 0.791,
+    "box_xyxy": [
+     21,
+     414,
+     115,
+     494
+    ]
+   }
+  ],
+  "warnings": [
+   "composition_not_found"
+  ]
+ },
+ "rw16.jpg": {
+  "expected": [],
+  "detected": [],
+  "warnings": [
+   "no_symbols_detected",
+   "low_text_confidence",
+   "composition_not_found"
+  ]
+ },
+ "rw17.jpg": {
+  "expected": [],
+  "detected": [],
+  "warnings": [
+   "no_symbols_detected",
+   "low_text_confidence",
+   "composition_not_found"
+  ]
+ },
+ "rw18.jpg": {
+  "expected": [
+   "do_not_wash",
+   "do_not_bleach",
+   "iron_medium",
+   "dry_clean"
+  ],
+  "detected": [
+   {
+    "id": "do_not_wash",
+    "score": 0.658,
+    "box_xyxy": [
+     744,
+     322,
+     1015,
+     585
+    ]
+   },
+   {
+    "id": "do_not_bleach",
+    "score": 0.679,
+    "box_xyxy": [
+     993,
+     389,
+     1245,
+     635
+    ]
+   }
+  ],
+  "warnings": [
+   "care_missing:drying,ironing,professional_care",
+   "low_text_confidence",
+   "composition_ambiguous:main",
+   "composition_not_found"
+  ]
+ },
+ "rw19.jpg": {
+  "expected": [
+   "do_not_wash",
+   "do_not_bleach",
+   "do_not_iron",
+   "do_not_dry_clean",
+   "do_not_tumble_dry"
+  ],
+  "detected": [
+   {
+    "id": "do_not_tumble_dry",
+    "score": 0.925,
+    "box_xyxy": [
+     763,
+     384,
+     829,
+     446
+    ]
+   },
+   {
+    "id": "do_not_dry_clean",
+    "score": 0.839,
+    "box_xyxy": [
+     691,
+     388,
+     752,
+     444
+    ]
+   },
+   {
+    "id": "do_not_iron",
+    "score": 0.841,
+    "box_xyxy": [
+     600,
+     390,
+     683,
+     450
+    ]
+   },
+   {
+    "id": "do_not_bleach",
+    "score": 0.822,
+    "box_xyxy": [
+     539,
+     394,
+     599,
+     448
+    ]
+   },
+   {
+    "id": "do_not_wash",
+    "score": 0.88,
+    "box_xyxy": [
+     465,
+     395,
+     535,
+     448
+    ]
+   }
+  ],
+  "warnings": []
+ },
+ "rw20.jpg": {
+  "expected": [],
+  "detected": [],
+  "warnings": [
+   "no_symbols_detected",
+   "low_text_confidence",
+   "composition_not_found"
+  ]
+ },
+ "rw21.jpg": {
+  "expected": [],
+  "detected": [],
+  "warnings": [
+   "no_symbols_detected",
+   "low_text_confidence",
+   "composition_invalid_percentage:1",
+   "composition_ambiguous:main",
+   "composition_invalid_percentage:2",
+   "composition_invalid_percentage:7",
+   "composition_invalid_percentage:9",
+   "composition_not_found"
+  ]
+ },
+ "rw22.jpg": {
+  "expected": [],
+  "detected": [],
+  "warnings": [
+   "no_symbols_detected",
+   "low_text_confidence",
+   "composition_not_found"
+  ]
+ },
+ "rw23.jpg": {
+  "expected": [],
+  "detected": [
+   {
+    "id": "hand_wash",
+    "score": 0.566,
+    "box_xyxy": [
+     512,
+     659,
+     711,
+     851
+    ]
+   }
+  ],
+  "warnings": [
+   "care_missing:bleaching,drying,ironing,professional_care",
+   "composition_not_found"
+  ]
+ },
+ "rw24.jpg": {
+  "expected": [
+   "wash_40",
+   "do_not_bleach",
+   "tumble_dry",
+   "do_not_iron",
+   "do_not_dry_clean"
+  ],
+  "detected": [
+   {
+    "id": "wash_30",
+    "score": 0.821,
+    "box_xyxy": [
+     306,
+     47,
+     331,
+     68
+    ]
+   },
+   {
+    "id": "wash_30",
+    "score": 0.622,
+    "box_xyxy": [
+     166,
+     56,
+     204,
+     107
+    ]
+   },
+   {
+    "id": "do_not_dry_clean",
+    "score": 0.785,
+    "box_xyxy": [
+     347,
+     69,
+     369,
+     85
+    ]
+   },
+   {
+    "id": "dry_method",
+    "score": 0.507,
+    "box_xyxy": [
+     174,
+     279,
+     215,
+     305
+    ]
+   }
+  ],
+  "warnings": [
+   "care_missing:bleaching,ironing",
+   "composition_invalid_percentage:6",
+   "composition_ambiguous:main",
+   "composition_total:main"
+  ]
+ },
+ "rw25.jpg": {
+  "expected": [],
+  "detected": [],
+  "warnings": [
+   "no_symbols_detected",
+   "composition_not_found"
+  ]
+ },
+ "rw26.jpg": {
+  "expected": [
+   "do_not_bleach",
+   "hand_wash"
+  ],
+  "detected": [
+   {
+    "id": "hand_wash",
+    "score": 0.906,
+    "box_xyxy": [
+     266,
+     271,
+     316,
+     335
+    ]
+   }
+  ],
+  "warnings": [
+   "care_missing:bleaching,drying,ironing,professional_care",
+   "composition_ambiguous:main",
+   "composition_not_found"
+  ]
+ },
+ "rw27.jpg": {
+  "expected": [],
+  "detected": [
+   {
+    "id": "hand_wash",
+    "score": 0.51,
+    "box_xyxy": [
+     289,
+     208,
+     335,
+     245
+    ]
+   }
+  ],
+  "warnings": [
+   "care_missing:bleaching,drying,ironing,professional_care",
+   "low_text_confidence",
+   "composition_not_found"
+  ]
+ },
+ "rw28.jpg": {
+  "expected": [],
+  "detected": [],
+  "warnings": [
+   "no_symbols_detected",
+   "composition_ambiguous:main",
+   "composition_not_found"
+  ]
+ },
+ "rw29.jpg": {
+  "expected": [],
+  "detected": [],
+  "warnings": [
+   "no_symbols_detected",
+   "no_text_detected",
+   "composition_not_found"
+  ]
+ },
+ "rw30.jpg": {
+  "expected": [
+   "wash_30",
+   "iron_low",
+   "dry_clean",
+   "do_not_bleach",
+   "do_not_tumble_dry"
+  ],
+  "detected": [
+   {
+    "id": "wash_30",
+    "score": 0.821,
+    "box_xyxy": [
+     786,
+     1203,
+     1112,
+     1458
+    ]
+   },
+   {
+    "id": "iron_low",
+    "score": 0.903,
+    "box_xyxy": [
+     1114,
+     1250,
+     1385,
+     1486
+    ]
+   },
+   {
+    "id": "do_not_bleach",
+    "score": 0.862,
+    "box_xyxy": [
+     1614,
+     1276,
+     1844,
+     1548
+    ]
+   },
+   {
+    "id": "dry_clean",
+    "score": 0.902,
+    "box_xyxy": [
+     1359,
+     1290,
+     1620,
+     1498
+    ]
+   },
+   {
+    "id": "do_not_tumble_dry",
+    "score": 0.909,
+    "box_xyxy": [
+     1816,
+     1300,
+     2087,
+     1536
+    ]
+   }
+  ],
+  "warnings": []
+ },
+ "rw31.jpg": {
+  "expected": [
+   "hand_wash",
+   "do_not_bleach",
+   "iron_medium",
+   "dry_clean"
+  ],
+  "detected": [
+   {
+    "id": "hand_wash",
+    "score": 0.907,
+    "box_xyxy": [
+     1430,
+     405,
+     1660,
+     616
+    ]
+   },
+   {
+    "id": "iron_medium",
+    "score": 0.654,
+    "box_xyxy": [
+     1436,
+     808,
+     1683,
+     956
+    ]
+   },
+   {
+    "id": "dry_clean",
+    "score": 0.877,
+    "box_xyxy": [
+     1453,
+     952,
+     1663,
+     1141
+    ]
+   }
+  ],
+  "warnings": [
+   "care_missing:bleaching,drying",
+   "low_text_confidence",
+   "composition_not_found"
+  ]
+ },
+ "rw32.jpg": {
+  "expected": [
+   "hand_wash",
+   "do_not_bleach",
+   "do_not_tumble_dry",
+   "iron_low",
+   "dry_clean"
+  ],
+  "detected": [
+   {
+    "id": "dry_clean",
+    "score": 0.838,
+    "box_xyxy": [
+     1184,
+     309,
+     1364,
+     484
+    ]
+   },
+   {
+    "id": "iron_low",
+    "score": 0.773,
+    "box_xyxy": [
+     978,
+     372,
+     1196,
+     611
+    ]
+   },
+   {
+    "id": "do_not_bleach",
+    "score": 0.827,
+    "box_xyxy": [
+     578,
+     562,
+     796,
+     774
+    ]
+   },
+   {
+    "id": "hand_wash",
+    "score": 0.681,
+    "box_xyxy": [
+     346,
+     615,
+     578,
+     853
+    ]
+   }
+  ],
+  "warnings": [
+   "care_missing:drying",
+   "low_text_confidence"
+  ]
+ },
+ "rw33.jpg": {
+  "expected": [
+   "wash_40",
+   "do_not_bleach",
+   "do_not_iron",
+   "dry_clean",
+   "tumble_dry"
+  ],
+  "detected": [
+   {
+    "id": "wash_30",
+    "score": 0.676,
+    "box_xyxy": [
+     26,
+     754,
+     136,
+     819
+    ]
+   },
+   {
+    "id": "dry_clean",
+    "score": 0.691,
+    "box_xyxy": [
+     345,
+     756,
+     407,
+     818
+    ]
+   }
+  ],
+  "warnings": [
+   "care_missing:bleaching,drying,ironing",
+   "composition_not_found"
+  ]
+ },
+ "rw34.jpg": {
+  "expected": [
+   "wash_40",
+   "do_not_bleach",
+   "iron_low",
+   "dry_clean",
+   "tumble_dry"
+  ],
+  "detected": [],
+  "warnings": [
+   "no_symbols_detected",
+   "low_text_confidence",
+   "composition_ambiguous:main",
+   "composition_not_found"
+  ]
+ },
+ "rw35.jpg": {
+  "expected": [],
+  "detected": [
+   {
+    "id": "hand_wash",
+    "score": 0.553,
+    "box_xyxy": [
+     1624,
+     1306,
+     1866,
+     1554
+    ]
+   }
+  ],
+  "warnings": [
+   "care_missing:bleaching,drying,ironing,professional_care",
+   "composition_not_found"
+  ]
+ },
+ "rw36.jpg": {
+  "expected": [
+   "wash_30",
+   "do_not_bleach",
+   "tumble_dry",
+   "iron_medium",
+   "dry_clean",
+   "wash_30",
+   "do_not_bleach",
+   "tumble_dry",
+   "iron_medium",
+   "dry_clean",
+   "wash_30",
+   "do_not_bleach",
+   "tumble_dry",
+   "iron_medium",
+   "dry_clean"
+  ],
+  "detected": [
+   {
+    "id": "do_not_bleach",
+    "score": 0.753,
+    "box_xyxy": [
+     1478,
+     1312,
+     1787,
+     1594
+    ]
+   },
+   {
+    "id": "do_not_dry_clean",
+    "score": 0.875,
+    "box_xyxy": [
+     2455,
+     1518,
+     2780,
+     1837
+    ]
+   },
+   {
+    "id": "do_not_dry_clean",
+    "score": 0.738,
+    "box_xyxy": [
+     2293,
+     1681,
+     2551,
+     1955
+    ]
+   },
+   {
+    "id": "wash_30",
+    "score": 0.688,
+    "box_xyxy": [
+     1714,
+     2123,
+     2011,
+     2461
+    ]
+   }
+  ],
+  "warnings": [
+   "care_missing:drying,ironing",
+   "low_text_confidence",
+   "composition_invalid_percentage:1",
+   "composition_not_found"
+  ]
+ },
+ "rw37.jpg": {
+  "expected": [
+   "wash_30",
+   "do_not_bleach",
+   "iron_low",
+   "do_not_tumble_dry",
+   "dry_clean"
+  ],
+  "detected": [
+   {
+    "id": "do_not_tumble_dry",
+    "score": 0.798,
+    "box_xyxy": [
+     547,
+     874,
+     635,
+     951
+    ]
+   },
+   {
+    "id": "wash_40",
+    "score": 0.753,
+    "box_xyxy": [
+     265,
+     876,
+     376,
+     951
+    ]
+   },
+   {
+    "id": "iron_medium",
+    "score": 0.633,
+    "box_xyxy": [
+     452,
+     876,
+     550,
+     962
+    ]
+   },
+   {
+    "id": "dry_clean",
+    "score": 0.605,
+    "box_xyxy": [
+     641,
+     876,
+     720,
+     952
+    ]
+   },
+   {
+    "id": "do_not_bleach",
+    "score": 0.776,
+    "box_xyxy": [
+     379,
+     877,
+     451,
+     954
+    ]
+   }
+  ],
+  "warnings": [
+   "composition_not_found"
+  ]
+ },
+ "rw38.jpg": {
+  "expected": [
+   "wash_40",
+   "do_not_bleach",
+   "iron_low",
+   "dry_clean",
+   "do_not_tumble_dry"
+  ],
+  "detected": [
+   {
+    "id": "dry_clean",
+    "score": 0.752,
+    "box_xyxy": [
+     517,
+     653,
+     561,
+     697
+    ]
+   },
+   {
+    "id": "do_not_tumble_dry",
+    "score": 0.911,
+    "box_xyxy": [
+     521,
+     702,
+     574,
+     749
+    ]
+   }
+  ],
+  "warnings": [
+   "care_missing:washing,bleaching,ironing",
+   "composition_ambiguous:main",
+   "composition_not_found"
+  ]
+ },
+ "rw39.jpg": {
+  "expected": [
+   "wash_40",
+   "do_not_bleach",
+   "iron_low",
+   "dry_clean",
+   "do_not_tumble_dry"
+  ],
+  "detected": [
+   {
+    "id": "wash_40",
+    "score": 0.901,
+    "box_xyxy": [
+     55,
+     200,
+     110,
+     245
+    ]
+   },
+   {
+    "id": "do_not_bleach",
+    "score": 0.79,
+    "box_xyxy": [
+     104,
+     209,
+     139,
+     250
+    ]
+   },
+   {
+    "id": "iron_medium",
+    "score": 0.622,
+    "box_xyxy": [
+     140,
+     212,
+     184,
+     256
+    ]
+   },
+   {
+    "id": "dry_clean",
+    "score": 0.896,
+    "box_xyxy": [
+     185,
+     221,
+     222,
+     260
+    ]
+   },
+   {
+    "id": "do_not_tumble_dry",
+    "score": 0.876,
+    "box_xyxy": [
+     222,
+     223,
+     268,
+     271
+    ]
+   }
+  ],
+  "warnings": [
+   "composition_ambiguous:main"
+  ]
+ },
+ "rw40.jpg": {
+  "expected": [
+   "wash_40",
+   "do_not_bleach",
+   "iron_medium",
+   "dry_clean"
+  ],
+  "detected": [
+   {
+    "id": "do_not_bleach",
+    "score": 0.68,
+    "box_xyxy": [
+     813,
+     1599,
+     1028,
+     1791
+    ]
+   },
+   {
+    "id": "do_not_dry_clean",
+    "score": 0.719,
+    "box_xyxy": [
+     1283,
+     1680,
+     1496,
+     1872
+    ]
+   }
+  ],
+  "warnings": [
+   "care_missing:washing,drying,ironing",
+   "low_text_confidence",
+   "composition_ambiguous:main",
+   "composition_not_found"
+  ]
+ },
+ "rw41.jpg": {
+  "expected": [
+   "wash_40",
+   "do_not_bleach",
+   "iron_medium",
+   "do_not_dry_clean",
+   "dry_method"
+  ],
+  "detected": [
+   {
+    "id": "do_not_bleach",
+    "score": 0.695,
+    "box_xyxy": [
+     1915,
+     1151,
+     2179,
+     1457
+    ]
+   },
+   {
+    "id": "do_not_dry_clean",
+    "score": 0.916,
+    "box_xyxy": [
+     1924,
+     1430,
+     2115,
+     1681
+    ]
+   },
+   {
+    "id": "dry_method",
+    "score": 0.56,
+    "box_xyxy": [
+     1733,
+     1623,
+     1984,
+     1896
+    ]
+   }
+  ],
+  "warnings": [
+   "ambiguous_symbol",
+   "care_missing:washing,ironing",
+   "low_text_confidence",
+   "composition_ambiguous:main",
+   "composition_total:main"
+  ]
+ },
+ "rw42.jpg": {
+  "expected": [
+   "wash_30",
+   "do_not_bleach",
+   "do_not_tumble_dry",
+   "do_not_iron",
+   "do_not_dry_clean"
+  ],
+  "detected": [
+   {
+    "id": "wash_30",
+    "score": 0.626,
+    "box_xyxy": [
+     150,
+     259,
+     604,
+     635
+    ]
+   }
+  ],
+  "warnings": [
+   "care_missing:bleaching,drying,ironing,professional_care",
+   "low_text_confidence",
+   "composition_not_found"
+  ]
+ }
+}

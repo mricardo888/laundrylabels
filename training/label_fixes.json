@@ -1,0 +1,2685 @@
+{
+ "about": "Reviewed corrections to LaundryMate WashingSymbols labels, applied by training/prepare.py. Boxes are [left, top, width, height] in original pixels. A fix applies to every box in an image with this name, class and position (IoU >= 0.9). See docs/baseline.md.",
+ "reviewed": "2026-12-20: all 695 40C boxes by eye, plus a rule sweep of all 8,719 boxes for whole-image, edge-strip and very narrow boxes. Other classes were not reviewed one by one.",
+ "fixes": [
+  {
+   "image": "Screenshot 2025-04-24 at 03.12.23.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    27.5,
+    225,
+    120,
+    87.8
+   ],
+   "action": "drop",
+   "reason": "a different care symbol"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.29.15 1.png",
+   "split": "valid",
+   "label": "40C",
+   "box": [
+    2143.8,
+    491.7,
+    211.4,
+    153.5
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "0-LM31BkAAv6VIS8_KJRqbUvCq28BLgWFFgYHhXCJlA.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    0,
+    400,
+    9,
+    71
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.05.32.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    64.6,
+    237.9,
+    61,
+    53
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.05.32.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    116,
+    88.8,
+    51,
+    43
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.05.32.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    89.9,
+    165.3,
+    57,
+    51
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "images_png.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    0,
+    0,
+    343,
+    147
+   ],
+   "action": "drop",
+   "reason": "box around a whole tag, photo or symbol chart"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.13.48.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    24.3,
+    280,
+    186.4,
+    137.6
+   ],
+   "action": "drop",
+   "reason": "a different care symbol"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.10.18.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    2145.9,
+    709.1,
+    143.2,
+    119.8
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.10.18.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    2144.2,
+    579.5,
+    141.5,
+    118.9
+   ],
+   "action": "drop",
+   "reason": "text, not a symbol"
+  },
+  {
+   "image": "49719-featured-1200x800.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    452,
+    393,
+    77,
+    82
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.13.22.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    23.5,
+    34.8,
+    73.8,
+    78.1
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "7af2ea19-d0f8-4b38-90de-176cbcb6a9af.JPG",
+   "split": "valid",
+   "label": "40C",
+   "box": [
+    723,
+    1839.6,
+    157,
+    181
+   ],
+   "action": "drop",
+   "reason": "washing-machine pictogram, not the ISO wash tub"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.08.07.png",
+   "split": "test",
+   "label": "40C",
+   "box": [
+    153.2,
+    97.7,
+    69.4,
+    77.9
+   ],
+   "action": "drop",
+   "reason": "a different care symbol"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.07.32.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    125.6,
+    151.1,
+    81,
+    83
+   ],
+   "action": "drop",
+   "reason": "a different care symbol"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.07.32.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    181.7,
+    244.3,
+    63,
+    63
+   ],
+   "action": "drop",
+   "reason": "a different care symbol"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.07.32.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    208.9,
+    315.2,
+    66,
+    75
+   ],
+   "action": "drop",
+   "reason": "a different care symbol"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.13.16.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    42,
+    266.1,
+    50,
+    49
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.11.32.png",
+   "split": "valid",
+   "label": "40C",
+   "box": [
+    251.5,
+    158.1,
+    76.5,
+    62.8
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.09.01.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    30.5,
+    18.7,
+    166.6,
+    130.4
+   ],
+   "action": "drop",
+   "reason": "a different care symbol"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.15.19.png",
+   "split": "test",
+   "label": "40C",
+   "box": [
+    83.5,
+    72.8,
+    81,
+    73
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "img56.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    0,
+    0,
+    640,
+    640
+   ],
+   "action": "drop",
+   "reason": "box around a whole tag, photo or symbol chart"
+  },
+  {
+   "image": "0-LM31BkAAv6VIS8_KJRqbUvCq28BLgWFFgYHhXCJlA.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    627,
+    440.5,
+    13,
+    69
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.31.37.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    69.4,
+    22.7,
+    91.2,
+    62.4
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "imadasfwqeges.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    0,
+    0,
+    275,
+    183
+   ],
+   "action": "drop",
+   "reason": "box around a whole tag, photo or symbol chart"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.36.12.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    89.4,
+    163.3,
+    78.5,
+    79.3
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.15.54.png",
+   "split": "test",
+   "label": "40C",
+   "box": [
+    119,
+    255,
+    99,
+    112.3
+   ],
+   "action": "drop",
+   "reason": "a different care symbol"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.15.54.png",
+   "split": "test",
+   "label": "40C",
+   "box": [
+    113,
+    137,
+    99,
+    118.7
+   ],
+   "action": "drop",
+   "reason": "a different care symbol"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.08.55.png",
+   "split": "test",
+   "label": "40C",
+   "box": [
+    407.1,
+    22.9,
+    242.9,
+    194.6
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "img12.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    0,
+    0,
+    612,
+    612
+   ],
+   "action": "drop",
+   "reason": "box around a whole tag, photo or symbol chart"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.16.34.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    289.1,
+    71.1,
+    95,
+    70
+   ],
+   "action": "drop",
+   "reason": "a different care symbol"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.07.57.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    282.5,
+    264.4,
+    133.8,
+    104.6
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.07.57.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    366.1,
+    343,
+    134.7,
+    132.7
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.33.40.png",
+   "split": "test",
+   "label": "40C",
+   "box": [
+    2059.5,
+    1165.9,
+    58.1,
+    61.1
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.36.33.png",
+   "split": "valid",
+   "label": "40C",
+   "box": [
+    182.3,
+    175.6,
+    70.6,
+    69.4
+   ],
+   "action": "drop",
+   "reason": "text, not a symbol"
+  },
+  {
+   "image": "img8.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    0,
+    0,
+    640,
+    640
+   ],
+   "action": "drop",
+   "reason": "box around a whole tag, photo or symbol chart"
+  },
+  {
+   "image": "eqwr.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    0,
+    0,
+    218,
+    231
+   ],
+   "action": "drop",
+   "reason": "box around a whole tag, photo or symbol chart"
+  },
+  {
+   "image": "krimg1.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    0,
+    0,
+    1300,
+    1143
+   ],
+   "action": "drop",
+   "reason": "box around a whole tag, photo or symbol chart"
+  },
+  {
+   "image": "SP_washing.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    0,
+    0,
+    720,
+    1792
+   ],
+   "action": "drop",
+   "reason": "box around a whole tag, photo or symbol chart"
+  },
+  {
+   "image": "The-complete-care-label-gude-min_png.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    0,
+    0,
+    944,
+    755
+   ],
+   "action": "drop",
+   "reason": "box around a whole tag, photo or symbol chart"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.07.52.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    322.5,
+    533.8,
+    180,
+    113.7
+   ],
+   "action": "drop",
+   "reason": "text, not a symbol"
+  },
+  {
+   "image": "washing-instructions-1024x919.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    0,
+    0,
+    1024,
+    919
+   ],
+   "action": "drop",
+   "reason": "box around a whole tag, photo or symbol chart"
+  },
+  {
+   "image": "laundry-symbols-deciphered-heres-what-care-labels-your-clothes-really-say-w1456.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    0,
+    0,
+    530,
+    643
+   ],
+   "action": "drop",
+   "reason": "box around a whole tag, photo or symbol chart"
+  },
+  {
+   "image": "116.jpg",
+   "split": "valid",
+   "label": "40C",
+   "box": [
+    198,
+    899,
+    69,
+    86
+   ],
+   "action": "drop",
+   "reason": "washing-machine pictogram, not the ISO wash tub"
+  },
+  {
+   "image": "laundry-symbols-clothing-tag_292102.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    0,
+    0,
+    1920,
+    1920
+   ],
+   "action": "drop",
+   "reason": "box around a whole tag, photo or symbol chart"
+  },
+  {
+   "image": "img85.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    0,
+    0,
+    640,
+    640
+   ],
+   "action": "drop",
+   "reason": "box around a whole tag, photo or symbol chart"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.40.30.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    26.3,
+    221,
+    122.1,
+    113.3
+   ],
+   "action": "drop",
+   "reason": "a different care symbol"
+  },
+  {
+   "image": "86.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    839,
+    2032,
+    213,
+    244
+   ],
+   "action": "drop",
+   "reason": "washing-machine pictogram, not the ISO wash tub"
+  },
+  {
+   "image": "86.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    651,
+    2212,
+    232,
+    259
+   ],
+   "action": "drop",
+   "reason": "washing-machine pictogram, not the ISO wash tub"
+  },
+  {
+   "image": "86.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    577.3,
+    2475.3,
+    256,
+    237.2
+   ],
+   "action": "drop",
+   "reason": "washing-machine pictogram, not the ISO wash tub"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.29.50.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    2185.3,
+    404.3,
+    140,
+    110.2
+   ],
+   "action": "drop",
+   "reason": "text, not a symbol"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.29.50.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    2477.6,
+    408.5,
+    136.8,
+    97.8
+   ],
+   "action": "drop",
+   "reason": "text, not a symbol"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.29.50.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    2058.8,
+    541.1,
+    145.1,
+    94.8
+   ],
+   "action": "drop",
+   "reason": "text, not a symbol"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.29.50.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    1187.6,
+    517.4,
+    103.8,
+    70.9
+   ],
+   "action": "drop",
+   "reason": "a different care symbol"
+  },
+  {
+   "image": "img57.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    0,
+    0,
+    640,
+    640
+   ],
+   "action": "drop",
+   "reason": "box around a whole tag, photo or symbol chart"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.14.17.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    95.8,
+    43.3,
+    107.5,
+    90.2
+   ],
+   "action": "drop",
+   "reason": "text, not a symbol"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.06.46.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    43.9,
+    185.4,
+    122.2,
+    95.1
+   ],
+   "action": "drop",
+   "reason": "text, not a symbol"
+  },
+  {
+   "image": "15.jpg",
+   "split": "valid",
+   "label": "40C",
+   "box": [
+    272,
+    1021,
+    55,
+    65
+   ],
+   "action": "relabel",
+   "to": "30C",
+   "reason": "a 30 °C tub labeled 40C"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.14.56.png",
+   "split": "test",
+   "label": "40C",
+   "box": [
+    291.1,
+    16.7,
+    253.3,
+    179.1
+   ],
+   "action": "relabel",
+   "to": "30C",
+   "reason": "a 30 °C tub labeled 40C"
+  },
+  {
+   "image": "124.jpg",
+   "split": "valid",
+   "label": "40C",
+   "box": [
+    335,
+    636,
+    53,
+    40
+   ],
+   "action": "relabel",
+   "to": "30C",
+   "reason": "a 30 °C tub labeled 40C"
+  },
+  {
+   "image": "img32.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    681.2,
+    675.8,
+    63.6,
+    47.7
+   ],
+   "action": "relabel",
+   "to": "30C",
+   "reason": "a 30 °C tub labeled 40C"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.16.45.png",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    137.4,
+    11,
+    104.3,
+    93.1
+   ],
+   "action": "relabel",
+   "to": "30C",
+   "reason": "a 30 °C tub labeled 40C"
+  },
+  {
+   "image": "147.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    296,
+    592,
+    69,
+    52
+   ],
+   "action": "relabel",
+   "to": "30C",
+   "reason": "a 30 °C tub labeled 40C"
+  },
+  {
+   "image": "0-LM31BkAAv6VIS8_KJRqbUvCq28BLgWFFgYHhXCJlA.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    10,
+    76.5,
+    49,
+    58
+   ],
+   "action": "drop",
+   "reason": "a 95 °C tub labeled 40C"
+  },
+  {
+   "image": "0-LM31BkAAv6VIS8_KJRqbUvCq28BLgWFFgYHhXCJlA.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    10.5,
+    76.5,
+    48,
+    58
+   ],
+   "action": "drop",
+   "reason": "a 95 °C tub labeled 40C"
+  },
+  {
+   "image": "0-LM31BkAAv6VIS8_KJRqbUvCq28BLgWFFgYHhXCJlA.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    540,
+    31.5,
+    57,
+    64
+   ],
+   "action": "drop",
+   "reason": "a 95 °C tub labeled 40C"
+  },
+  {
+   "image": "0-LM31BkAAv6VIS8_KJRqbUvCq28BLgWFFgYHhXCJlA.jpg",
+   "split": "train",
+   "label": "40C",
+   "box": [
+    0,
+    115,
+    35,
+    64
+   ],
+   "action": "drop",
+   "reason": "a 95 °C tub labeled 40C"
+  },
+  {
+   "image": "images_png.jpg",
+   "split": "train",
+   "label": "90C",
+   "box": [
+    13,
+    189,
+    54,
+    141
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "images_png.jpg",
+   "split": "train",
+   "label": "90C",
+   "box": [
+    0,
+    181,
+    35,
+    141
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "49719-featured-1200x800.jpg",
+   "split": "train",
+   "label": "IronHigh",
+   "box": [
+    0,
+    192,
+    10,
+    72
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "images_png.jpg",
+   "split": "train",
+   "label": "30C",
+   "box": [
+    313,
+    600.5,
+    129,
+    36
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "laundry-care-symbol-icons-set-260nw-1398345392.jpg",
+   "split": "train",
+   "label": "30C",
+   "box": [
+    0,
+    100,
+    19,
+    65
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "laundry-care-symbol-icons-set-260nw-1398345392.jpg",
+   "split": "train",
+   "label": "30C",
+   "box": [
+    5.5,
+    131,
+    16,
+    55
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "images_png.jpg",
+   "split": "train",
+   "label": "30C",
+   "box": [
+    0,
+    348,
+    27,
+    128
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "images_png.jpg",
+   "split": "train",
+   "label": "30C",
+   "box": [
+    2,
+    185,
+    36,
+    131
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "fcce713770d207e3179543cbb17ba35b.jpg",
+   "split": "train",
+   "label": "60C",
+   "box": [
+    590,
+    489.5,
+    20,
+    72
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "fcce713770d207e3179543cbb17ba35b.jpg",
+   "split": "train",
+   "label": "60C",
+   "box": [
+    0,
+    496,
+    18,
+    67
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "PXL_20221022_034219597.jpg",
+   "split": "test",
+   "label": "DoNotWash",
+   "box": [
+    0,
+    0,
+    4080,
+    3072
+   ],
+   "action": "drop",
+   "reason": "box around a whole tag, photo or symbol chart"
+  },
+  {
+   "image": "laundry-symbols-clothing-tag_292102.jpg",
+   "split": "train",
+   "label": "30C",
+   "box": [
+    0,
+    0,
+    1920,
+    1920
+   ],
+   "action": "drop",
+   "reason": "box around a whole tag, photo or symbol chart"
+  },
+  {
+   "image": "laundry-symbols-clothing-tag_292102.jpg",
+   "split": "train",
+   "label": "50C",
+   "box": [
+    0,
+    0,
+    1920,
+    1920
+   ],
+   "action": "drop",
+   "reason": "box around a whole tag, photo or symbol chart"
+  },
+  {
+   "image": "laundry-symbols-clothing-tag_292102.jpg",
+   "split": "train",
+   "label": "DoNotWash",
+   "box": [
+    0,
+    0,
+    1920,
+    1920
+   ],
+   "action": "drop",
+   "reason": "box around a whole tag, photo or symbol chart"
+  },
+  {
+   "image": "laundry-symbols-clothing-tag_292102.jpg",
+   "split": "train",
+   "label": "HandWash",
+   "box": [
+    0,
+    0,
+    1920,
+    1920
+   ],
+   "action": "drop",
+   "reason": "box around a whole tag, photo or symbol chart"
+  },
+  {
+   "image": "laundry-symbols-clothing-tag_292102.jpg",
+   "split": "train",
+   "label": "IronHigh",
+   "box": [
+    0,
+    0,
+    1920,
+    1920
+   ],
+   "action": "drop",
+   "reason": "box around a whole tag, photo or symbol chart"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.29.50.png",
+   "split": "train",
+   "label": "DoNotDryClean",
+   "box": [
+    511,
+    1878,
+    88,
+    34
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.29.50.png",
+   "split": "train",
+   "label": "DoNotIron",
+   "box": [
+    681,
+    1895,
+    61,
+    17
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  },
+  {
+   "image": "images_png.jpg",
+   "split": "train",
+   "label": "30C",
+   "box": [
+    0,
+    430,
+    37,
+    122
+   ],
+   "action": "drop",
+   "reason": "blank, cropped or unrelated area"
+  }
+ ],
+ "rotations_about": "Images Roboflow stores sideways without an EXIF tag: the pixels are 90 degrees off the annotated frame. 'size' is the annotated [width, height]; 'rotate' turns the stored pixels upright. Decided 2026-12-20 by comparing each image with Roboflow's thumbnail. 34 sideways multi-box photos and charts were too ambiguous and stay out.",
+ "rotations": [
+  {
+   "image": "Screenshot 2025-04-24 at 15.48.07.png",
+   "size": [
+    120,
+    110
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.27.26.png",
+   "size": [
+    158,
+    144
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.29.06.png",
+   "size": [
+    218,
+    168
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.29.53.png",
+   "size": [
+    138,
+    106
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.29.18.png",
+   "size": [
+    218,
+    154
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.27.39.png",
+   "size": [
+    168,
+    150
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.28.02.png",
+   "size": [
+    138,
+    116
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.48.45.png",
+   "size": [
+    116,
+    78
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.37.44.png",
+   "size": [
+    112,
+    90
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.28.51.png",
+   "size": [
+    156,
+    126
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.27.33.png",
+   "size": [
+    154,
+    138
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.09.49.png",
+   "size": [
+    158,
+    144
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.37.55.png",
+   "size": [
+    122,
+    80
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.03.43.png",
+   "size": [
+    130,
+    126
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.19.32.png",
+   "size": [
+    216,
+    160
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.26.05.png",
+   "size": [
+    170,
+    172
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.39.42.png",
+   "size": [
+    110,
+    100
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.48.10.png",
+   "size": [
+    118,
+    108
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 02.40.19.png",
+   "size": [
+    212,
+    172
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.04.00.png",
+   "size": [
+    138,
+    110
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.37.47.png",
+   "size": [
+    104,
+    106
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.37.17.png",
+   "size": [
+    158,
+    140
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.28.29.png",
+   "size": [
+    166,
+    138
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.29.34.png",
+   "size": [
+    174,
+    162
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 02.50.13.png",
+   "size": [
+    152,
+    90
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.36.57.png",
+   "size": [
+    140,
+    124
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.29.22.png",
+   "size": [
+    240,
+    172
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.27.03.png",
+   "size": [
+    158,
+    150
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.48.29.png",
+   "size": [
+    112,
+    70
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.05.01.png",
+   "size": [
+    94,
+    98
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.09.30.png",
+   "size": [
+    96,
+    92
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.38.06.png",
+   "size": [
+    108,
+    112
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.29.47.png",
+   "size": [
+    248,
+    180
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.10.24.png",
+   "size": [
+    162,
+    132
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.39.15.png",
+   "size": [
+    146,
+    122
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.48.27.png",
+   "size": [
+    114,
+    82
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.50.17.png",
+   "size": [
+    240,
+    168
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 02.54.52.png",
+   "size": [
+    160,
+    130
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.49.17.png",
+   "size": [
+    170,
+    134
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.40.53.png",
+   "size": [
+    166,
+    114
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 02.41.40.png",
+   "size": [
+    332,
+    328
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.29.27.png",
+   "size": [
+    234,
+    174
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.19.58.png",
+   "size": [
+    128,
+    110
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.30.05.png",
+   "size": [
+    138,
+    100
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.48.01.png",
+   "size": [
+    100,
+    110
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.48.20.png",
+   "size": [
+    96,
+    70
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.03.51.png",
+   "size": [
+    144,
+    112
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.39.05.png",
+   "size": [
+    150,
+    132
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.30.00.png",
+   "size": [
+    132,
+    94
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.50.26.png",
+   "size": [
+    166,
+    142
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.48.53.png",
+   "size": [
+    104,
+    70
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.04.40.png",
+   "size": [
+    142,
+    136
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.30.02.png",
+   "size": [
+    150,
+    106
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.38.00.png",
+   "size": [
+    102,
+    88
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.04.12.png",
+   "size": [
+    132,
+    120
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.37.09.png",
+   "size": [
+    160,
+    132
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 02.52.59.png",
+   "size": [
+    118,
+    82
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.49.21.png",
+   "size": [
+    188,
+    152
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.04.06.png",
+   "size": [
+    132,
+    108
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.27.28.png",
+   "size": [
+    168,
+    136
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 02.41.30.png",
+   "size": [
+    176,
+    158
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.28.42.png",
+   "size": [
+    148,
+    124
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.10.17.png",
+   "size": [
+    144,
+    132
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.09.40.png",
+   "size": [
+    156,
+    166
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.33.36.png",
+   "size": [
+    280,
+    230
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.21.27.png",
+   "size": [
+    256,
+    182
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.29.57.png",
+   "size": [
+    134,
+    100
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.33.29.png",
+   "size": [
+    150,
+    138
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.39.46.png",
+   "size": [
+    118,
+    90
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.50.20.png",
+   "size": [
+    252,
+    184
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.10.10.png",
+   "size": [
+    148,
+    130
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.36.55.png",
+   "size": [
+    160,
+    144
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.50.31.png",
+   "size": [
+    192,
+    124
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.36.59.png",
+   "size": [
+    164,
+    126
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.38.03.png",
+   "size": [
+    92,
+    104
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.37.42.png",
+   "size": [
+    106,
+    98
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.40.25.png",
+   "size": [
+    154,
+    104
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.39.36.png",
+   "size": [
+    112,
+    108
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.48.56.png",
+   "size": [
+    96,
+    110
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.49.07.png",
+   "size": [
+    136,
+    124
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.33.26.png",
+   "size": [
+    150,
+    122
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.28.48.png",
+   "size": [
+    136,
+    120
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.49.12.png",
+   "size": [
+    166,
+    122
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.29.12.png",
+   "size": [
+    224,
+    186
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.29.49.png",
+   "size": [
+    214,
+    154
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.26.55.png",
+   "size": [
+    140,
+    162
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 02.40.54.png",
+   "size": [
+    208,
+    186
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 02.50.47.png",
+   "size": [
+    94,
+    86
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.33.54.png",
+   "size": [
+    442,
+    358
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.19.54.png",
+   "size": [
+    136,
+    312
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.18.48.png",
+   "size": [
+    270,
+    220
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 02.41.24.png",
+   "size": [
+    176,
+    164
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.47.57.png",
+   "size": [
+    96,
+    106
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.37.06.png",
+   "size": [
+    156,
+    128
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.29.24.png",
+   "size": [
+    234,
+    186
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.47.59.png",
+   "size": [
+    88,
+    112
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.18.39.png",
+   "size": [
+    258,
+    260
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 02.40.39.png",
+   "size": [
+    446,
+    340
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.37.22.png",
+   "size": [
+    164,
+    132
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.48.50.png",
+   "size": [
+    116,
+    80
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.39.23.png",
+   "size": [
+    94,
+    88
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.39.39.png",
+   "size": [
+    124,
+    102
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.39.25.png",
+   "size": [
+    90,
+    82
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.26.21.png",
+   "size": [
+    202,
+    184
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.10.39.png",
+   "size": [
+    252,
+    204
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.48.42.png",
+   "size": [
+    104,
+    86
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.39.02.png",
+   "size": [
+    190,
+    126
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.28.40.png",
+   "size": [
+    150,
+    122
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.26.08.png",
+   "size": [
+    152,
+    156
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.50.10.png",
+   "size": [
+    194,
+    172
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.37.25.png",
+   "size": [
+    160,
+    150
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.39.09.png",
+   "size": [
+    132,
+    120
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.09.45.png",
+   "size": [
+    132,
+    144
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.10.02.png",
+   "size": [
+    172,
+    130
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.50.02.png",
+   "size": [
+    162,
+    112
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.38.09.png",
+   "size": [
+    108,
+    104
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.48.04.png",
+   "size": [
+    96,
+    98
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.28.33.png",
+   "size": [
+    178,
+    136
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.09.55.png",
+   "size": [
+    142,
+    136
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.40.17.png",
+   "size": [
+    98,
+    68
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.39.49.png",
+   "size": [
+    108,
+    86
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.37.04.png",
+   "size": [
+    154,
+    152
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.09.59.png",
+   "size": [
+    198,
+    150
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.49.09.png",
+   "size": [
+    144,
+    132
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.40.50.png",
+   "size": [
+    170,
+    118
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.10.06.png",
+   "size": [
+    178,
+    132
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.28.06.png",
+   "size": [
+    136,
+    106
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.28.54.png",
+   "size": [
+    164,
+    130
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.29.32.png",
+   "size": [
+    162,
+    158
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.38.25.png",
+   "size": [
+    102,
+    98
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.49.58.png",
+   "size": [
+    172,
+    148
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.28.37.png",
+   "size": [
+    158,
+    132
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.39.28.png",
+   "size": [
+    112,
+    70
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.04.18.png",
+   "size": [
+    142,
+    130
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.27.23.png",
+   "size": [
+    164,
+    152
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 02.49.23.png",
+   "size": [
+    216,
+    188
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.38.56.png",
+   "size": [
+    172,
+    140
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.27.41.png",
+   "size": [
+    184,
+    148
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.37.14.png",
+   "size": [
+    200,
+    142
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.50.14.png",
+   "size": [
+    260,
+    194
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 02.52.53.png",
+   "size": [
+    176,
+    160
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.29.29.png",
+   "size": [
+    190,
+    168
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.38.19.png",
+   "size": [
+    128,
+    98
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.37.50.png",
+   "size": [
+    108,
+    86
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.29.15.png",
+   "size": [
+    218,
+    176
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.04.58.png",
+   "size": [
+    82,
+    76
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.28.58.png",
+   "size": [
+    160,
+    124
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.19.13.png",
+   "size": [
+    256,
+    204
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.21.32.png",
+   "size": [
+    182,
+    112
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.40.46.png",
+   "size": [
+    178,
+    148
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.26.16.png",
+   "size": [
+    168,
+    152
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.27.05.png",
+   "size": [
+    174,
+    148
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.04.54.png",
+   "size": [
+    82,
+    70
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.50.05.png",
+   "size": [
+    154,
+    118
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.48.48.png",
+   "size": [
+    104,
+    82
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.40.41.png",
+   "size": [
+    140,
+    130
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.26.34.png",
+   "size": [
+    146,
+    160
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.28.45.png",
+   "size": [
+    144,
+    126
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.04.03.png",
+   "size": [
+    128,
+    118
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.03.47.png",
+   "size": [
+    126,
+    118
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.38.12.png",
+   "size": [
+    108,
+    102
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.04.08.png",
+   "size": [
+    136,
+    134
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.10.29.png",
+   "size": [
+    168,
+    288
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.50.07.png",
+   "size": [
+    176,
+    146
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.28.10.png",
+   "size": [
+    128,
+    112
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.33.20.png",
+   "size": [
+    124,
+    114
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.38.28.png",
+   "size": [
+    110,
+    96
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.18.42.png",
+   "size": [
+    268,
+    250
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.38.44.png",
+   "size": [
+    306,
+    260
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.27.00.png",
+   "size": [
+    150,
+    144
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.50.00.png",
+   "size": [
+    158,
+    138
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.48.14.png",
+   "size": [
+    114,
+    78
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.50.28.png",
+   "size": [
+    162,
+    134
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.04.33.png",
+   "size": [
+    142,
+    120
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.38.50.png",
+   "size": [
+    166,
+    128
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.38.33.png",
+   "size": [
+    118,
+    82
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.21.23.png",
+   "size": [
+    244,
+    152
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.39.12.png",
+   "size": [
+    144,
+    128
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.40.13.png",
+   "size": [
+    82,
+    68
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.27.17.png",
+   "size": [
+    150,
+    160
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.28.15.png",
+   "size": [
+    172,
+    134
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.40.08.png",
+   "size": [
+    116,
+    74
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.29.09.png",
+   "size": [
+    214,
+    174
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.19.16.png",
+   "size": [
+    232,
+    216
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.27.08.png",
+   "size": [
+    164,
+    152
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.37.20.png",
+   "size": [
+    146,
+    128
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.37.12.png",
+   "size": [
+    178,
+    152
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.33.51.png",
+   "size": [
+    512,
+    310
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.33.38.png",
+   "size": [
+    248,
+    196
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.38.16.png",
+   "size": [
+    122,
+    96
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.48.17.png",
+   "size": [
+    110,
+    82
+   ],
+   "rotate": "clockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 03.18.45.png",
+   "size": [
+    268,
+    240
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.37.27.png",
+   "size": [
+    154,
+    122
+   ],
+   "rotate": "counterclockwise"
+  },
+  {
+   "image": "Screenshot 2025-04-24 at 15.29.37.png",
+   "size": [
+    168,
+    166
+   ],
+   "rotate": "clockwise"
+  }
+ ]
+}

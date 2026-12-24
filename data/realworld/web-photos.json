@@ -1,0 +1,198 @@
+{
+ "about": "Symbols on each photo, read by eye. Test photos only: never train on them. Credits are in sources.json.",
+ "photos": {
+  "rw01.jpg": [
+   "wash_50",
+   "bleach",
+   "tumble_dry",
+   "do_not_iron"
+  ],
+  "rw02.jpg": [],
+  "rw03.jpg": [
+   "wash_30",
+   "bleach",
+   "tumble_dry",
+   "iron_medium",
+   "dry_clean"
+  ],
+  "rw04.jpg": [],
+  "rw05.jpg": [
+   "wash_40",
+   "do_not_bleach",
+   "iron_medium",
+   "dry_clean",
+   "do_not_tumble_dry"
+  ],
+  "rw06.jpg": [
+   "wash_30",
+   "do_not_bleach",
+   "tumble_dry",
+   "do_not_iron",
+   "do_not_dry_clean"
+  ],
+  "rw07.jpg": [
+   "wash_40",
+   "do_not_bleach",
+   "do_not_tumble_dry",
+   "iron_low"
+  ],
+  "rw08.jpg": [],
+  "rw09.jpg": [],
+  "rw10.jpg": [],
+  "rw11.jpg": [],
+  "rw12.jpg": [],
+  "rw13.jpg": [
+   "wash_40",
+   "do_not_bleach",
+   "iron_medium",
+   "dry_clean",
+   "do_not_tumble_dry",
+   "dry_method"
+  ],
+  "rw14.jpg": [],
+  "rw15.jpg": [
+   "do_not_wash",
+   "do_not_bleach",
+   "do_not_tumble_dry",
+   "do_not_iron",
+   "do_not_dry_clean",
+   "do_not_wash",
+   "do_not_bleach",
+   "do_not_tumble_dry",
+   "do_not_iron",
+   "do_not_dry_clean",
+   "do_not_wash",
+   "do_not_bleach",
+   "do_not_tumble_dry",
+   "do_not_iron",
+   "do_not_dry_clean"
+  ],
+  "rw16.jpg": [],
+  "rw17.jpg": [],
+  "rw18.jpg": [
+   "do_not_wash",
+   "do_not_bleach",
+   "iron_medium",
+   "dry_clean"
+  ],
+  "rw19.jpg": [
+   "do_not_wash",
+   "do_not_bleach",
+   "do_not_iron",
+   "do_not_dry_clean",
+   "do_not_tumble_dry"
+  ],
+  "rw20.jpg": [],
+  "rw21.jpg": [],
+  "rw22.jpg": [],
+  "rw23.jpg": [],
+  "rw24.jpg": [
+   "wash_40",
+   "do_not_bleach",
+   "tumble_dry",
+   "do_not_iron",
+   "do_not_dry_clean"
+  ],
+  "rw25.jpg": [],
+  "rw26.jpg": [
+   "do_not_bleach",
+   "hand_wash"
+  ],
+  "rw27.jpg": [],
+  "rw28.jpg": [],
+  "rw29.jpg": [],
+  "rw30.jpg": [
+   "wash_30",
+   "iron_low",
+   "dry_clean",
+   "do_not_bleach",
+   "do_not_tumble_dry"
+  ],
+  "rw31.jpg": [
+   "hand_wash",
+   "do_not_bleach",
+   "iron_medium",
+   "dry_clean"
+  ],
+  "rw32.jpg": [
+   "hand_wash",
+   "do_not_bleach",
+   "do_not_tumble_dry",
+   "iron_low",
+   "dry_clean"
+  ],
+  "rw33.jpg": [
+   "wash_40",
+   "do_not_bleach",
+   "do_not_iron",
+   "dry_clean",
+   "tumble_dry"
+  ],
+  "rw34.jpg": [
+   "wash_40",
+   "do_not_bleach",
+   "iron_low",
+   "dry_clean",
+   "tumble_dry"
+  ],
+  "rw35.jpg": [],
+  "rw36.jpg": [
+   "wash_30",
+   "do_not_bleach",
+   "tumble_dry",
+   "iron_medium",
+   "dry_clean",
+   "wash_30",
+   "do_not_bleach",
+   "tumble_dry",
+   "iron_medium",
+   "dry_clean",
+   "wash_30",
+   "do_not_bleach",
+   "tumble_dry",
+   "iron_medium",
+   "dry_clean"
+  ],
+  "rw37.jpg": [
+   "wash_30",
+   "do_not_bleach",
+   "iron_low",
+   "do_not_tumble_dry",
+   "dry_clean"
+  ],
+  "rw38.jpg": [
+   "wash_40",
+   "do_not_bleach",
+   "iron_low",
+   "dry_clean",
+   "do_not_tumble_dry"
+  ],
+  "rw39.jpg": [
+   "wash_40",
+   "do_not_bleach",
+   "iron_low",
+   "dry_clean",
+   "do_not_tumble_dry"
+  ],
+  "rw40.jpg": [
+   "wash_40",
+   "do_not_bleach",
+   "iron_medium",
+   "dry_clean"
+  ],
+  "rw41.jpg": [
+   "wash_40",
+   "do_not_bleach",
+   "iron_medium",
+   "do_not_dry_clean",
+   "dry_method"
+  ],
+  "rw42.jpg": [
+   "wash_30",
+   "do_not_bleach",
+   "do_not_tumble_dry",
+   "do_not_iron",
+   "do_not_dry_clean"
+  ]
+ }
+}

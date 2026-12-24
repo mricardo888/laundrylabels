@@ -1,0 +1,59 @@
+"""CPU inference on local model assets and a synthetic English label."""
+
+import socket
+
+import pytest
+from PIL import Image, ImageDraw, ImageFont
+
+from carelabel_reader import ocr
+
+
+def test_first_scan_and_reuse_without_network(monkeypatch, tmp_path):
+    def offline(*args, **kwargs):
+        pytest.fail("OCR attempted network access")
+
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "cache"))
+    monkeypatch.setattr(socket, "getaddrinfo", offline)
+    monkeypatch.setattr(socket.socket, "connect", offline)
+    monkeypatch.setattr(socket.socket, "connect_ex", offline)
+    engine = ocr.OCR()
+    image = Image.new("RGB", (750, 480), "white")
+    draw = ImageDraw.Draw(image)
+    font = ImageFont.load_default(size=56)
+    expected = ["SHELL", "80% COTTON", "20% POLYESTER", "LINING", "100% COTTON"]
+    for index, text in enumerate(expected):
+        draw.text((36, 15 + index * 90), text, font=font, fill="black")
+    lines = engine.read(image)
+    assert [line.text.replace(" ", "").upper() for line in lines] == [
+        text.replace(" ", "") for text in expected
+    ]
+    for line in lines:
+        x1, y1, x2, y2 = line.box_xyxy
+        assert 0 <= x1 < x2 <= image.width and 0 <= y1 < y2 <= image.height
+        assert 0 < line.score <= 1
+    assert engine.read(Image.new("RGB", (320, 240), "white")) == []
+
+
+def test_missing_ocr_asset(monkeypatch, tmp_path):
+    monkeypatch.setattr(ocr, "files", lambda _: tmp_path)
+    with pytest.raises(FileNotFoundError, match="Reinstall rapidocr-onnxruntime"):
+        ocr.OCR()
+
+
+def test_fragment_order_and_clipping():
+    engine = object.__new__(ocr.OCR)
+    engine._engine = lambda image: (
+        [
+            ([[0, 70], [95, 69], [95, 99], [0, 102]], " LINING ", 0.85),
+            ([[50, 10], [121, 12], [122, 45], [50, 43]], "COTTON", 0.95),
+            ([[-1, 22], [42, 22], [42, 54], [-1, 54]], "80%", 0.9),
+            ([[2, 4]] * 4, "x", 0.5),
+        ],
+        [],
+    )
+    lines = engine.read(Image.new("RGB", (120, 100)))
+    assert [line.text for line in lines] == ["80%", "COTTON", "LINING"]
+    assert lines[0].box_xyxy == (0, 22, 42, 54)
+    assert lines[1].box_xyxy == (50, 10, 120, 45)
+    assert lines[2].box_xyxy == (0, 69, 95, 100)

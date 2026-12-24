@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "classes": [
+    "wash_30",
+    "wash_40",
+    "wash_50",
+    "wash_60",
+    "wash_90",
+    "hand_wash",
+    "do_not_wash",
+    "bleach",
+    "do_not_bleach",
+    "tumble_dry",
+    "do_not_tumble_dry",
+    "iron_low",
+    "iron_medium",
+    "iron_high",
+    "do_not_iron",
+    "dry_clean",
+    "do_not_dry_clean",
+    "dry_method"
+  ],
+  "size": 640,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "threshold": 0.5,
+  "input": "input",
+  "boxes": "dets",
+  "logits": "labels",
+  "box_format": "cxcywh_normalized",
+  "resize": "stretch_bilinear"
+}

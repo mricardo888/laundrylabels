@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "carelabel-reader"
+version = "0.1.0"
+description = "Offline garment care symbol and fabric composition reader"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "numpy>=1.24,<3",
+    "Pillow>=10.1",
+    "onnxruntime==1.23.2",
+    "rapidocr-onnxruntime==1.4.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "onnx>=1.16", "nbformat>=5.10", "build", "ruff"]
+
+[project.scripts]
+carelabel = "carelabel_reader.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+carelabel_reader = ["assets/*.json", "assets/*.onnx", "assets/*.md"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", ".", "training"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 105

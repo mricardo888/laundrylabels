@@ -1,0 +1,66 @@
+"""Reusable, local-only reader."""
+
+from io import BytesIO
+from pathlib import Path
+
+from PIL import Image, ImageOps
+
+from .detector import Detector
+from .ocr import OCR
+from .parser import parse_composition
+from .symbols import CATEGORIES, category, prohibits
+from .temperature import check_wash_temperature
+from .types import Result
+
+
+def care_warnings(symbols) -> list[str]:
+    """Flag contradictions and gaps that a reader of the result should check on the label."""
+    warnings = []
+    groups = {}
+    for symbol in symbols:
+        groups.setdefault(category(symbol.id), set()).add(symbol.id)
+    for group in CATEGORIES:
+        ids = groups.get(group, set())
+        if any(map(prohibits, ids)) and not all(map(prohibits, ids)):
+            warnings.append(f"care_conflict:{group}")
+    if symbols:
+        missing = [group for group in CATEGORIES if group not in groups]
+        if missing:
+            warnings.append("care_missing:" + ",".join(missing))
+    return warnings
+
+
+class Reader:
+    """Read a care label photo with the bundled detector, or a model directory exported from Colab.
+
+    ocr_only=True skips symbol detection and reads only text and fiber composition.
+    """
+
+    def __init__(self, model_dir: str | Path | None = None, *, ocr_only=False, threshold=None):
+        if ocr_only and (model_dir is not None or threshold is not None):
+            raise ValueError("ocr_only cannot be combined with detector options")
+        directory = Path(model_dir) if model_dir is not None else Path(__file__).parent / "assets"
+        self.detector = None if ocr_only else Detector(directory, threshold)
+        self.ocr = OCR()
+
+    def read(self, source: str | Path | bytes | Image.Image) -> Result:
+        if isinstance(source, Image.Image):
+            image = ImageOps.exif_transpose(source).convert("RGB")
+        else:
+            if isinstance(source, str) and "://" in source:
+                raise ValueError("Pass a local path, bytes or a PIL image.")
+            with Image.open(BytesIO(source) if isinstance(source, bytes) else source) as handle:
+                image = ImageOps.exif_transpose(handle).convert("RGB")
+
+        symbols, flags = self.detector.detect(image) if self.detector else ([], ["ocr_only"])
+        lines = self.ocr.read(image)
+        symbols, conflicts = check_wash_temperature(symbols, lines)
+        flags.extend(conflicts)
+        if self.detector:
+            flags.extend(care_warnings(symbols))
+        fibers, warnings = parse_composition(lines)
+        if not lines:
+            flags.append("no_text_detected")
+        if any(line.score < 0.8 for line in lines):
+            flags.append("low_text_confidence")
+        return Result(symbols, lines, fibers, flags + warnings)

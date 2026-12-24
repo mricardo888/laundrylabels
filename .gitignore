@@ -179,3 +179,26 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# macOS
+.DS_Store
+
+# Secrets
+.env*
+
+# Model weights, archives and training output. The models, wheel and photos are attached to a
+# GitHub release instead: see "Models and photos" in the README.
+*.onnx
+*.pth
+*.pt
+*.ckpt
+*.zip
+/model/
+/model-*/
+/runs/
+
+# Datasets and third-party photos. Only the photo credits and expected symbols are committed.
+/data/*
+!/data/realworld/
+/data/realworld/*
+!/data/realworld/*.json

@@ -1,0 +1,8 @@
+# Keep Colab's matched CUDA torch + torchvision wheels. Use Python 3.12 on Linux.
+rfdetr[train,onnx,augment]==1.13.2
+albumentations==2.0.8
+pytorch-lightning==2.6.6
+torchmetrics==1.8.2
+onnx==1.24.0
+onnxruntime==1.32.0; python_version >= "3.11"
+onnxruntime==1.23.2; python_version < "3.11"
