@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0a1 (unreleased)
+## 0.1.0a1 (2026-12-24)
 
 First version prepared for PyPI.
 

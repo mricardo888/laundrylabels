@@ -10,7 +10,7 @@ Read a close-up photo of one garment care label in Python. It returns the care s
 pip install carelabel-reader
 ```
 
-It needs Python 3.10 or newer. The symbol model (about 55 MB) is included.
+It works on Python 3.10 to 3.14. Python 3.15 is not supported yet, because `onnxruntime`, which runs the models, has no release for it. The symbol model (about 55 MB) is included.
 
 ## Use
 

@@ -4,7 +4,7 @@ How to work on the code, train a new model and build the package. To only use th
 
 ## Set up
 
-Use Python 3.10 or newer. From the project root with uv:
+Use Python 3.10 to 3.14. From the project root with uv:
 
 ```sh
 uv venv --python 3.12
