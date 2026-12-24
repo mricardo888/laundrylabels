@@ -7,6 +7,7 @@ from zipfile import ZipFile
 
 import pytest
 from PIL import Image
+from PIL.PngImagePlugin import PngInfo
 
 from tools.pack_photos import pack, slug
 from training.evaluate import load_own, main
@@ -145,6 +146,24 @@ def test_packing_is_private_repeatable_and_grouped(tmp_path):
     more = pack(photos, tmp_path / "packed", find_symbol)
     assert more["new_photos"] == 1 and more["tags"] == 3 and more["batch"].endswith("batch-02")
     assert next((tmp_path / "packed/batch-02").glob("*.jpg")).name == f"own-{slug('シャツ')}-2.jpg"
+
+
+def test_no_hidden_data_survives_packing(tmp_path):
+    photos = tmp_path / "photos"
+    photos.mkdir()
+    xmp = b'<x:xmpmeta xmlns:x="adobe:ns:meta/"><GPSLatitude>SECRET-xmp</GPSLatitude></x:xmpmeta>'
+    exif = Image.Exif()
+    exif[0x010F] = "SECRET-exif"
+    text = PngInfo()
+    text.add_text("comment", "SECRET-png")
+    text.add_itxt("XML:com.adobe.xmp", xmp.decode())
+    picture(1).save(photos / "a.jpg", comment=b"SECRET-comment", xmp=xmp, exif=exif)
+    picture(2).save(photos / "b.png", pnginfo=text, exif=exif)
+    picture(3).save(photos / "c.webp", xmp=xmp, exif=exif)
+    assert all(b"SECRET" in p.read_bytes() for p in photos.iterdir())
+    assert pack(photos, tmp_path / "packed", find_symbol)["new_photos"] == 3
+    for path in (tmp_path / "packed/batch-01").iterdir():
+        assert b"SECRET" not in path.read_bytes(), path.name
 
 
 @pytest.mark.skipif(not shutil.which("sips"), reason="HEIC conversion uses macOS")

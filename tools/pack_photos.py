@@ -36,6 +36,13 @@ def slug(text):
     return f"{plain or 'tag'}-{hashlib.sha256(text.encode()).hexdigest()[:6]}"
 
 
+def pixels_only(image):
+    """Upright RGB without metadata. Pillow would otherwise copy comments into the saved JPEG."""
+    rgb = ImageOps.exif_transpose(image).convert("RGB")
+    rgb.info.clear()
+    return rgb
+
+
 def open_photo(path):
     """Return upright RGB pixels without metadata. macOS converts iPhone HEIC files."""
     if path.suffix.lower() in (".heic", ".heif"):
@@ -47,9 +54,9 @@ def open_photo(path):
                 capture_output=True,
             )
             with Image.open(copy) as image:
-                return ImageOps.exif_transpose(image).convert("RGB")
+                return pixels_only(image)
     with Image.open(path) as image:
-        return ImageOps.exif_transpose(image).convert("RGB")
+        return pixels_only(image)
 
 
 def pack(source, output, detect):
