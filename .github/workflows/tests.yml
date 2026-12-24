@@ -1,0 +1,80 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # Git does not hold the weights. setup.py checks them against the SHA-256 in MODEL_CARD.md.
+      - name: Download the bundled model
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download retrain-1 --pattern bundled-model.zip
+          unzip -o bundled-model.zip symbols.onnx symbols.json -d src/carelabel_reader/assets
+      - name: Build and check the package
+        run: |
+          python -m pip install build twine ruff
+          ruff check src tests tools training setup.py
+          python -m build
+          twine check --strict dist/*
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/*.whl
+          retention-days: 3
+
+  test:
+    needs: build
+    name: ${{ matrix.os }}, Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.12", "3.14"]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+      - name: Install the built wheel
+        run: python -m pip install "$(ls dist/*.whl)[dev]"
+      - name: Read a label with the installed command
+        run: |
+          carelabel --version
+          carelabel examples/synthetic-tag.jpg > result.json
+          python -c "
+          import json
+          care = json.load(open('result.json'))['care']
+          found = [symbol['id'] for group in care.values() for symbol in group]
+          print(found)
+          assert found == ['wash_30', 'bleach', 'tumble_dry', 'iron_low', 'dry_clean']
+          "
+      # Without src on the path, the tests import the installed wheel and its bundled model.
+      - name: Run the tests
+        run: python -m pytest -q -rs -o "pythonpath=. training"
