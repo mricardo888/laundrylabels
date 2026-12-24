@@ -10,6 +10,7 @@ import re
 import tempfile
 import zipfile
 from collections import Counter, defaultdict
+from itertools import chain
 from pathlib import Path, PurePosixPath
 
 from PIL import Image, ImageOps
@@ -50,6 +51,31 @@ def image_key(name: str) -> str:
     else:
         stem = stem.rsplit(".", 1)[0]
     return re.sub("[^a-z0-9]", "", stem.lower())
+
+
+def own_tag(name: str) -> str:
+    """The garment tag a photo shows. Photos of one tag must never be split between train and test.
+
+    tools/pack_photos.py names photos own-<tag>-<number>.jpg. Any other name counts as its own tag.
+    """
+    stem = PurePosixPath(name).name
+    stem = _EXTENSION.sub("", stem.split(".rf.")[0]) if ".rf." in stem else stem.rsplit(".", 1)[0]
+    match = re.fullmatch(r"own[-_ ](.+)[-_ ]\d+", stem.lower())
+    return re.sub("[^a-z0-9]", "", match[1] if match else stem.lower())
+
+
+def reserved_for_test(tag: str, share=0.2) -> bool:
+    """Decide from the tag name alone, so adding photos later never moves a test tag into training."""
+    digest = hashlib.sha256(f"carelabel-own-test:{tag}".encode()).digest()
+    return int.from_bytes(digest[:8], "big") < share * 2**64
+
+
+def own_images(path, test, skipped=None):
+    """Your own labeled photos: the reserved test tags, or all the others."""
+    for file, _, image, boxes in source_images(path, None, skipped, every_split=True):
+        tag = own_tag(file)
+        if reserved_for_test(tag) == test:
+            yield file, f"own:{tag}", image, boxes
 
 
 def _overlap(a, b):
@@ -154,10 +180,11 @@ def upright(im, expected, rotate=None):
     return None
 
 
-def source_images(path, fixes=None, skipped=None):
+def source_images(path, fixes=None, skipped=None, every_split=False):
     """Read known image and annotation members only. Never extract archive paths.
 
     Images whose pixels cannot match their annotations are left out and added to `skipped`.
+    A folder named test is ignored unless `every_split` is set.
     """
     skipped = [] if skipped is None else skipped
     with zipfile.ZipFile(path) as archive:
@@ -174,7 +201,7 @@ def source_images(path, fixes=None, skipped=None):
             PurePosixPath(x.filename)
             for x in entries
             if x.filename.endswith(".json")
-            and "test" not in PurePosixPath(x.filename.lower()).parts
+            and (every_split or "test" not in PurePosixPath(x.filename.lower()).parts)
             and (
                 x.filename.endswith("_annotations.coco.json")
                 or PurePosixPath(x.filename).name == "annotations.json"
@@ -330,11 +357,16 @@ def shrink(image, boxes, max_side):
     return image, clean_boxes(boxes, image)
 
 
-def build(output, archive=None, count=48, seed=42, fixes=FIXES, max_side=1280, targeted=0):
+def _digest(image):
+    return hashlib.sha256(str(image.size).encode() + image.tobytes()).hexdigest()
+
+
+def build(output, archive=None, count=48, seed=42, fixes=FIXES, max_side=1280, targeted=0, own=None):
     """Write to a fresh directory. Keep any external final test separate.
 
     `targeted` adds that many drawn labels to the training split only, so validation stays all real
     and two datasets that differ only in `targeted` share the same validation images.
+    `own` is a COCO ZIP of your own photos. Its reserved test tags are left out completely.
     """
     output = Path(output)
     if output.exists():
@@ -354,6 +386,11 @@ def build(output, archive=None, count=48, seed=42, fixes=FIXES, max_side=1280, t
         else:
             corrections = LabelFixes(fixes)
             stream = source_images(archive, corrections, skipped)
+        reserved = set()
+        if own:
+            for _, _, image, _ in own_images(own, True):
+                reserved.add(_digest(shrink(image, [], max_side)[0]))
+            stream = chain(stream, own_images(own, False, skipped))
         rows, seen = [], {}
         by_digest = {}
         duplicates = 0
@@ -367,7 +404,10 @@ def build(output, archive=None, count=48, seed=42, fixes=FIXES, max_side=1280, t
                 skipped.append({"image": src, "reason": str(error)})
                 continue
             image, boxes = shrink(image, boxes, max_side)
-            digest = hashlib.sha256(str(image.size).encode() + image.tobytes()).hexdigest()
+            digest = _digest(image)
+            if digest in reserved:
+                skipped.append({"image": src, "reason": "same pixels as a photo reserved for testing"})
+                continue
             if digest in seen:
                 merged = merge_boxes(seen[digest], boxes)
                 if merged is None:
@@ -381,7 +421,8 @@ def build(output, archive=None, count=48, seed=42, fixes=FIXES, max_side=1280, t
                 duplicates += 1
                 continue
             seen[digest] = boxes
-            filename = f"{len(rows) + 1:06d}.jpg"
+            mine = group.startswith("own:")
+            filename = f"{len(rows) + 1:06d}{'own' if mine else ''}.jpg"
             image.save(root / filename, quality=97, subsampling=0)
             row = {
                 "source": src,
@@ -410,7 +451,7 @@ def build(output, archive=None, count=48, seed=42, fixes=FIXES, max_side=1280, t
                 continue
             filename = f"{len(rows) + 1:06d}t.jpg"
             image.save(root / filename, quality=92)
-            digest = hashlib.sha256(str(image.size).encode() + image.tobytes()).hexdigest()
+            digest = _digest(image)
             rows.append(
                 {
                     "source": f"targeted_{i}",
@@ -435,6 +476,14 @@ def build(output, archive=None, count=48, seed=42, fixes=FIXES, max_side=1280, t
             "targeted": sum(row["source"].startswith("targeted_") for row in rows),
             "splits": {},
         }
+        if own:
+            mine = [row for row in rows if row["group"].startswith("own:")]
+            report["own"] = {
+                "photos": len(mine),
+                "tags": len({row["group"] for row in mine}),
+                "in_validation": sum(row["split"] == "valid" for row in mine),
+                "reserved_for_test": len(reserved),
+            }
         if not synthetic:
             report["label_fixes"] = corrections.report()
             report["skipped_images"] = skipped
@@ -496,10 +545,18 @@ if __name__ == "__main__":
     )
     p.add_argument("--max-side", type=int, default=1280, help="Shrink larger images to this size")
     p.add_argument("--targeted", type=int, default=0, help="Add drawn labels to the training split")
+    p.add_argument("--own", type=Path, help="COCO ZIP of your own photos; test tags are left out")
     args = p.parse_args()
     fixes = None if args.no_fixes else FIXES
     report = build(
-        args.output, args.archive, args.synthetic, args.seed, fixes, args.max_side, args.targeted
+        args.output,
+        args.archive,
+        args.synthetic,
+        args.seed,
+        fixes,
+        args.max_side,
+        args.targeted,
+        args.own,
     )
     print(json.dumps(report, indent=2))
     for item in report.get("skipped_images", []):

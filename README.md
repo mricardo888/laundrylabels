@@ -9,7 +9,9 @@ Upload **[CareLabel_Colab.ipynb](notebooks/CareLabel_Colab.ipynb)** to [Google C
 1. **Set up.** In Runtime > Change runtime type, choose the A100 GPU. Add `ROBOFLOW_API_KEY` in Colab Secrets and enable notebook access. TPUs are not supported; see [GPU, not TPU](docs/training.md#gpu-not-tpu).
 2. **Optional: web photos.** Upload `data/web-photos.zip` to `My Drive/CareLabel` so the notebook can also score 42 web photos.
 3. **Run all.** Approve Drive and the secret in the first minute. The notebook then trains up to three models, exports and compares them, saves the best one and releases the GPU. After a disconnect, choose Run all again with the same settings and it continues.
-4. **Bring the model home.** Download `My Drive/CareLabel/retrain-1/carelabel-model.zip` and extract it into a new folder such as `model-v4/`. Try it with `--model-dir model-v4`. The weights are already stored in float16.
+4. **Bring the model home.** Download `My Drive/CareLabel/<PLAN_NAME>/carelabel-model.zip` and extract it into a new folder such as `model-v5/`. Try it with `--model-dir model-v5`. The weights are already stored in float16.
+
+**To improve the model, [add your own label photos](docs/own-photos.md).** Training again on the same photos is unlikely to help much.
 
 Set `ACTION` to `preview` to check the data on a CPU without training. The notebook checks the exported ONNX predictions against PyTorch before packaging. Training runs only on Google Colab. See [the automatic plan and recovery](docs/training.md).
 

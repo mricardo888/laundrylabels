@@ -5,7 +5,8 @@
     C  the better recipe on RF-DETR Small, only if B gains little over A
 
 The validation split chooses the winner. The test split and the web photos are only read at the end,
-to compare the winner with the current model. Everything is saved in one Drive folder, and running
+to compare the winner with the current model. With --own, your photos join every run, and the tags
+reserved for testing decide whether to replace the current model. Everything is saved in one Drive folder, and running
 the same command again continues from the last finished step or saved epoch.
 """
 
@@ -23,9 +24,10 @@ import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-CURRENT = "clean2-roboflow-baseline-gpu"
+CURRENT = "retrain-1"
 MIN_GAIN = 0.01  # B must beat A by this much validation mAP@50-95, or C is tried
 WEB_GAIN = 0.10  # a new model must read this share of the web symbols more than the current one
+MIN_OWN = 20  # fewer test photos of your own are reported but do not decide
 
 
 def call(script, *args):
@@ -72,6 +74,9 @@ def bundle(source: Path, target: Path):
 class Plan:
     def __init__(self, args, call=call):
         self.args, self.call = args, call
+        if args.name == args.current:
+            raise SystemExit(f"{args.name} holds the current model. Choose a new plan name.")
+        self.own = ["--own", args.own] if args.own else []
         self.folder = args.storage / args.name
         self.folder.mkdir(parents=True, exist_ok=True)
         args.work.mkdir(parents=True, exist_ok=True)
@@ -80,8 +85,9 @@ class Plan:
         folder = self.args.work / ("data-targeted" if targeted else "data")
         if not folder.exists():
             self.call(
-                "prepare.py", "--output", folder, "--archive", self.args.archive, "--targeted", targeted
-            )
+                "prepare.py", "--output", folder, "--archive", self.args.archive,
+                "--targeted", targeted, *self.own,
+            )  # fmt: skip
         return folder
 
     def train(self, run, data, *, model="nano", epochs, patience):
@@ -189,7 +195,9 @@ class Plan:
         if current.is_file():
             models = {"current": current} | models
         web = ["--web", a.web] if a.web and a.web.is_file() else []
-        results = self.evaluate(self.folder / "comparison.json", models, "--archive", a.archive, *web)
+        results = self.evaluate(
+            self.folder / "comparison.json", models, "--archive", a.archive, *web, *self.own
+        )
         checks = verdict(results)
         summary = {
             "winner": f"run-{best}",
@@ -197,6 +205,7 @@ class Plan:
             "checks": checks,
             "replace_current_model": bool(checks) and all(checks.values()),
             "web_photos_scored": bool(web),
+            "own_photos_scored": results["winner"].get("own", {}).get("photos", 0),
             "training_hours": round(hours_used(self.folder), 2),
             "model": str(target),
             "sha256": digest,
@@ -210,6 +219,11 @@ class Plan:
             print(f"  No current model at {current}, so nothing was compared.")
         if not web:
             print("  Web photos not found, so those checks were not made.")
+        mine = summary["own_photos_scored"]
+        if a.own and mine < MIN_OWN:
+            print(
+                f"  Only {mine} of your photos are test photos, so they did not decide ({MIN_OWN} needed)."
+            )
         print("Replace the current model:", "YES" if summary["replace_current_model"] else "NOT YET")
         print("Saved", target)
         return summary
@@ -226,16 +240,32 @@ def verdict(results):
             new["at_threshold"]["missed"] < old["at_threshold"]["missed"]
         ),
     }
+    own = "own" in new and "own" in old and new["own"]["photos"] >= MIN_OWN
+    if own:
+        n, o = new["own"], old["own"]
+        false = [r["wrong_class"] + r["extra"] for r in (n, o)]
+        checks |= {
+            f"your photos: {n['correct']} of {n['symbols']} correct, above {o['correct']}": (
+                n["correct"] > o["correct"]
+            ),
+            f"your photos: {false[0]} wrong or false, at most {false[1]}": false[0] <= false[1],
+            f"your photos: {n['wrong_temperature']} wrong temperatures, at most {o['wrong_temperature']}": (
+                n["wrong_temperature"] <= o["wrong_temperature"]
+            ),
+        }
     if "web" in new and "web" in old:
         n, o = new["web"], old["web"]
-        goal = o["correct"] + math.ceil(WEB_GAIN * n["symbols"])
+        # The web photos have guided earlier decisions. With a test of your own they only guard
+        # against getting worse.
+        goal = o["correct"] + (0 if own else math.ceil(WEB_GAIN * n["symbols"]))
+        limit = o["wrong_temperature"] - (0 if own else 1)
         checks |= {
             f"web photos: {n['correct']} of {n['symbols']} correct, goal {goal}": n["correct"] >= goal,
             f"web photos: {n['wrong_or_false']} wrong or false, at most {o['wrong_or_false']}": (
                 n["wrong_or_false"] <= o["wrong_or_false"]
             ),
-            f"web photos: {n['wrong_temperature']} wrong temperatures, below {o['wrong_temperature']}": (
-                n["wrong_temperature"] < o["wrong_temperature"]
+            f"web photos: {n['wrong_temperature']} wrong temperatures, at most {limit}": (
+                n["wrong_temperature"] <= limit
             ),
         }
     return checks
@@ -257,6 +287,7 @@ def arguments(argv=None):
     p.add_argument("--max-hours", type=float, default=4)
     p.add_argument("--current", default=CURRENT)
     p.add_argument("--web", type=Path)
+    p.add_argument("--own", type=Path, help="COCO ZIP of your own labeled photos")
     return p.parse_args(argv)
 
 

@@ -25,11 +25,13 @@ The notebook runs `training/pipeline.py`, which does all of this in one go and s
 4. **Run C.** The better recipe on RF-DETR Small, only if B gains less than 0.01 validation mAP@50-95 over A. If it fails, the plan continues with A and B.
 5. **Comparison.** Validation chooses the winner. The winner is stored in float16, then scored against the current model on the test split and, if `web-photos.zip` is present, on the web photos.
 
-`summary.json` says whether to replace the current model. All of these must hold: higher test mAP@50, fewer missed test symbols, at least 10% of all web photo symbols more correct than now, no more wrong or false web detections than now, and fewer wrong temperatures. If the web photos or the current model are missing, their checks are skipped.
+`summary.json` says whether to replace the current model. All of these must hold: higher test mAP@50, fewer missed test symbols, at least 10% of all web photo symbols more correct than now, no more wrong or false web detections than now, and fewer wrong temperatures. With at least 20 test photos of [your own](own-photos.md), those decide instead, and the web photos only must not get worse. If the web photos or the current model are missing, their checks are skipped.
 
 Each run lasts at most 60 epochs and stops after 12 without improvement. No new run starts once the plan has used `MAX_GPU_HOURS`. Running the notebook again with the same settings skips finished runs and resumes an interrupted one from its last saved epoch. An attempt stopped before its first saved epoch is kept as `stopped-run-…` and started again. Use a new `PLAN_NAME` to change settings.
 
 ## Data
+
+`--own` adds a COCO ZIP of [your own photos](own-photos.md) to `prepare.py`, `evaluate.py` and `pipeline.py`. Every run then trains on them, except for the tags reserved for testing.
 
 The notebook's default source is version 1 of `ric-development/washingsymbols-7l6gp`, a fork of LaundryMate WashingSymbols made with Auto-Orient only: no resize, no contrast change and no augmentation. Every published LaundryMate version bakes in flips, rotations, a 416-pixel stretch and contrast equalization. See [baseline results](baseline.md).
 

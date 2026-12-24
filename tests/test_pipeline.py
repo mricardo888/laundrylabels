@@ -58,7 +58,7 @@ def plan(tmp_path, scripts, *extra):
 
 
 def add_current(tmp_path):
-    folder = tmp_path / "drive/clean2-roboflow-baseline-gpu"
+    folder = tmp_path / "drive/retrain-1"
     folder.mkdir(parents=True)
     (folder / "carelabel-model.zip").touch()
 
@@ -134,3 +134,21 @@ def test_verdict():
     checks = list(verdict({"current": old, "winner": new}).values())
     assert checks == [True, True, True, True, False]
     assert verdict({"winner": new}) == {}
+
+
+def test_own_photos_reach_every_step(tmp_path):
+    seen = []
+
+    class Spy(Scripts):
+        def __call__(self, script, *args):
+            if "--own" in args:
+                seen.append(script)
+            super().__call__(script, *args)
+
+    plan(tmp_path, Spy({"a": 0.45, "b": 0.50}), "--own", "own.zip").run()
+    assert seen == ["prepare.py", "prepare.py", "evaluate.py"]  # both datasets, then the comparison
+
+
+def test_plan_cannot_overwrite_the_current_model(tmp_path):
+    with pytest.raises(SystemExit, match="new plan name"):
+        plan(tmp_path, Scripts({}), "--current", "plan")

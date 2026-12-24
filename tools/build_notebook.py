@@ -98,7 +98,8 @@ def make():
     1. Runtime > Change runtime type > **A100 GPU** (L4 works, more slowly; TPUs do not).
     2. Add `ROBOFLOW_API_KEY` in Colab Secrets and enable notebook access. Never put a key in a code cell.
     3. Optional: put `web-photos.zip` in `My Drive/CareLabel` to score the web photos as well.
-    4. Runtime > **Run all**. Approve Google Drive and the secret in the first minute. The rest needs no input, but keep the tab open.
+    4. Optional: add your own labeled photos with `OWN_PROJECT` below. See `docs/own-photos.md` in the repository.
+    5. Runtime > **Run all**. Approve Google Drive and the secret in the first minute. The rest needs no input, but keep the tab open.
 
     **If Colab disconnects**, choose Run all again with the same settings. Finished runs are skipped and an interrupted one continues from its last saved epoch. When everything is done, the notebook releases the GPU so it stops using compute units.
 
@@ -107,7 +108,7 @@ def make():
     code("""
     #@title 1 · Settings (the defaults run the whole plan)
     ACTION = "auto" #@param ["auto","preview"]
-    PLAN_NAME = "retrain-1" #@param {type:"string"}
+    PLAN_NAME = "retrain-2" #@param {type:"string"}
     RUN_C = "auto" #@param ["auto","always","never"]
     MAX_GPU_HOURS = 4 #@param {type:"number"}
     RELEASE_GPU_WHEN_DONE = True #@param {type:"boolean"}
@@ -116,7 +117,10 @@ def make():
     ROBOFLOW_PROJECT = "washingsymbols-7l6gp" #@param {type:"string"}
     ROBOFLOW_VERSION = 1 #@param {type:"integer"}
     DRIVE_ZIP = "/content/drive/MyDrive/WashingSymbols.zip" #@param {type:"string"}
-    CURRENT_MODEL_RUN = "clean2-roboflow-baseline-gpu" #@param {type:"string"}
+    #@markdown Your own photos: the Roboflow project name from its URL, or leave it empty and put `own-photos.zip` in My Drive/CareLabel.
+    OWN_PROJECT = "" #@param {type:"string"}
+    OWN_VERSION = 1 #@param {type:"integer"}
+    CURRENT_MODEL_RUN = "retrain-1" #@param {type:"string"}
     BATCH = "auto" #@param ["auto","16","8","4","2","1"]
     TARGETED_LABELS = 360 #@param {type:"integer"}
     """)
@@ -142,6 +146,8 @@ def make():
 
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,48}", PLAN_NAME):
         raise ValueError("Choose a short plan name with letters, digits, dashes or underscores")
+    if PLAN_NAME == CURRENT_MODEL_RUN:
+        raise ValueError("That plan holds the current model. Choose a new PLAN_NAME.")
     auto = ACTION == "auto"
     device = ""
     if auto:
@@ -154,12 +160,13 @@ def make():
         if not device:
             raise RuntimeError("Choose an A100 GPU in Runtime > Change runtime type, or set ACTION to preview.")
         print("GPU:", device)
-    if auto or SOURCE == "drive_zip":
+    if auto or SOURCE == "drive_zip" or not OWN_PROJECT:
         from google.colab import drive
         drive.mount("/content/drive")
     storage = Path("/content/drive/MyDrive/CareLabel")
     folder = storage / PLAN_NAME
     web_photos = storage / "web-photos.zip"
+    own_zip = storage / "own-photos.zip"
     if auto:
         folder.mkdir(parents=True, exist_ok=True)
         free = shutil.disk_usage(storage).free / 1e9
@@ -169,8 +176,10 @@ def make():
         current = storage / CURRENT_MODEL_RUN / "carelabel-model.zip"
         print("Current model to beat:", current if current.is_file() else f"NOT FOUND at {current}")
         print("Web photos:", web_photos if web_photos.is_file() else "not found, so only the test split is scored")
+    has_own = bool(OWN_PROJECT) or own_zip.is_file()
+    print("Your own photos:", OWN_PROJECT or (own_zip if has_own else "none, so this repeats the earlier training data"))
     key = None
-    if SOURCE == "roboflow":
+    if SOURCE == "roboflow" or OWN_PROJECT:
         from google.colab import userdata
         key = userdata.get("ROBOFLOW_API_KEY")
     root = Path("/content/carelabel")
@@ -210,17 +219,30 @@ def make():
             fetch(key, archive, ROBOFLOW_WORKSPACE, ROBOFLOW_PROJECT, int(ROBOFLOW_VERSION))
         else:
             shutil.copyfile(DRIVE_ZIP, archive)
+    own = []
+    if has_own:
+        own_archive = root / "own.zip"
+        if not own_archive.is_file():
+            if OWN_PROJECT:
+                fetch = runpy.run_path(str(scripts / "fetch.py"))["fetch"]
+                fetch(key, own_archive, ROBOFLOW_WORKSPACE, OWN_PROJECT, int(OWN_VERSION))
+            else:
+                shutil.copyfile(own_zip, own_archive)
+        own = ["--own", own_archive]
     key = None
     # Both datasets share the same validation photos. The drawn labels are only used for training.
     for name, targeted in (("data", 0), ("data-targeted", TARGETED_LABELS)):
         if not (work / name).exists():
-            call("prepare.py", "--output", work / name, "--archive", archive, "--targeted", targeted)
+            call("prepare.py", "--output", work / name, "--archive", archive, "--targeted", targeted, *own)
         call("train.py", "--data", work / name, "--check-only")
     """)
     code("""
     #@title 5 · Look at a few photos and drawn labels
-    for title, name, only in (("Training photos", "data", ""), ("Drawn labels for run B", "data-targeted", "t.jpg")):
-        sheet = root / f"{name}.jpg"
+    sheets = [("Training photos", "data", ""), ("Drawn labels for run B", "data-targeted", "t.jpg")]
+    if has_own:
+        sheets.insert(0, ("Your own photos: check that the boxes and names are right", "data", "own.jpg"))
+    for number, (title, name, only) in enumerate(sheets, 1):
+        sheet = root / f"sheet-{number}.jpg"
         call("preview.py", "--data", work / name, "--output", sheet, "--count", 4, "--only", only)
         print(title)
         display(DisplayImage(filename=str(sheet), width=960))
@@ -234,7 +256,7 @@ def make():
             sys.executable, scripts / "pipeline.py", "--archive", archive, "--storage", storage, "--work", work,
             "--name", PLAN_NAME, "--device", device, "--batch", BATCH, "--workers", min(8, os.cpu_count() or 2),
             "--targeted", TARGETED_LABELS, "--run-c", RUN_C, "--max-hours", MAX_GPU_HOURS,
-            "--current", CURRENT_MODEL_RUN, "--web", web_photos,
+            "--current", CURRENT_MODEL_RUN, "--web", web_photos, *own,
         ], root, folder / "log.txt"))
         if failed:
             print("\\nStopped early. The reason is in the output above and in", folder / "log.txt")
@@ -252,7 +274,8 @@ def make():
         for name, r in results.items():
             rows[name] = {"test mAP@50": r["mAP_50"], "test mAP@50-95": r["mAP_50_95"],
                           **{f"test {k}": r["at_threshold"][k] for k in ("correct", "wrong_class", "missed", "extra")},
-                          **{f"web {k}": v for k, v in r.get("web", {}).items()}}
+                          **{f"web {k}": v for k, v in r.get("web", {}).items()},
+                          **{f"yours {k}": v for k, v in r.get("own", {}).items()}}
         display(pd.DataFrame(rows).T)
         display(pd.DataFrame({name: r["per_class"] for name, r in results.items()}).rename_axis("AP@50-95"))
         for check, passed in summary["checks"].items():
@@ -273,10 +296,10 @@ def make():
     """)
     md("""
     ## Back on your computer
-    Download `carelabel-model.zip` from `My Drive/CareLabel/<plan name>` and extract it into a new folder in the project, such as `model-v4`. Try it from the project directory:
+    Download `carelabel-model.zip` from `My Drive/CareLabel/<plan name>` and extract it into a new folder in the project, such as `model-v5`. Try it from the project directory:
 
     ```sh
-    carelabel --model-dir model-v4 photo.jpg
+    carelabel --model-dir model-v5 photo.jpg
     ```
 
     Keep `symbols.onnx` and `symbols.json` together. Replace the bundled model only if the results above say YES. To start over with other settings, choose a new `PLAN_NAME`.

@@ -8,6 +8,7 @@ The test split is never used for training or model selection, so it is the fair 
 Images are read exactly as for training: turned upright, with the reviewed label fixes applied.
 --data scores a prepared folder's validation images instead of an archive, and --web scores a ZIP of
 separate photos whose symbols are listed but have no boxes (web-photos.json: {"photos": {name: [class]}}).
+--own scores the reserved test tags in a COCO ZIP of your own photos, which prepare.py never trains on.
 mAP needs torchmetrics (installed with the training requirements); the threshold counts do not.
 """
 
@@ -24,9 +25,9 @@ import numpy as np
 from PIL import Image, ImageOps
 
 if __package__:
-    from .prepare import FIXES, LabelFixes, _overlap, clean_boxes, label, upright
+    from .prepare import FIXES, LabelFixes, _overlap, clean_boxes, label, own_images, upright
 else:
-    from prepare import FIXES, LabelFixes, _overlap, clean_boxes, label, upright
+    from prepare import FIXES, LabelFixes, _overlap, clean_boxes, label, own_images, upright
 
 
 def load_split(archive: Path, split: str, fixes: LabelFixes | None):
@@ -103,6 +104,23 @@ def web_counts(threshold, items, predictions):
         tally.update(symbols=want.total(), correct=correct, wrong_or_false=got.total() - correct)
         tally["wrong_temperature"] += sum(n for c, n in (got - want).items() if c.startswith("wash_"))
     return {k: tally[k] for k in ("symbols", "correct", "wrong_or_false", "wrong_temperature")}
+
+
+def load_own(path: Path):
+    """The same triples as load_split, for the reserved test tags among your own photos."""
+    return [(file, rgb, clean_boxes(boxes, rgb)) for file, _, rgb, boxes in own_images(path, True)]
+
+
+def own_counts(threshold, items, predictions):
+    truth = [boxes for _, _, boxes in items]
+    names = [(file, None, [box[0] for box in boxes]) for file, _, boxes in items]
+    temperatures = web_counts(threshold, names, predictions)["wrong_temperature"]
+    return {
+        "photos": len(items),
+        "symbols": sum(map(len, truth)),
+        **counts_at(threshold, truth, predictions),
+        "wrong_temperature": temperatures,
+    }
 
 
 class Model:
@@ -200,6 +218,7 @@ def main(argv=None):
     source.add_argument("--archive", type=Path)
     source.add_argument("--data", type=Path, help="Prepared dataset; scores its valid split")
     p.add_argument("--web", type=Path, help="Also score this ZIP of web photos")
+    p.add_argument("--own", type=Path, help="Also score the test tags in this ZIP of your own photos")
     p.add_argument("--split", default="test")
     p.add_argument("--model", action="append", required=True, metavar="NAME=PATH")
     p.add_argument("--threshold", type=float, default=0.5)
@@ -213,6 +232,7 @@ def main(argv=None):
         fixes = None if args.no_fixes else LabelFixes(FIXES)
         items, skipped = load_split(args.archive, args.split, fixes)
     web = load_web(args.web) if args.web else []
+    own = load_own(args.own) if args.own else []
     truth = [boxes for _, _, boxes in items]
     print(
         f"{args.split}: {len(items)} images, {sum(map(len, truth))} boxes, {len(skipped)} skipped",
@@ -238,6 +258,10 @@ def main(argv=None):
             found = [model.predict(image) for _, image, _ in web]
             results[name]["web"] = web_counts(args.threshold, web, found)
             print(f"  web photos: {results[name]['web']}", flush=True)
+        if own:
+            found = [model.predict(image) for _, image, _ in own]
+            results[name]["own"] = own_counts(args.threshold, own, found)
+            print(f"  your test photos: {results[name]['own']}", flush=True)
     if all("per_class" in r for r in results.values()):
         names = sorted({c for r in results.values() for c in r["per_class"]})
         print("\nAP@50-95 per class: " + " | ".join(results))
