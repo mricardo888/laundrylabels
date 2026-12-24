@@ -1,6 +1,6 @@
 # Care label reader
 
-A local Python reader for a close-up of one garment tag. It returns symbol boxes, text lines, section-specific fabric percentages and warnings. **OCR and symbol detection both run locally once `model/` holds a Colab export.** The current model (third baseline, mAP@50 0.58 on the held-out test split) is still early and not accurate enough to rely on. See [baseline results](docs/baseline.md). Weights are not committed to the repository.
+A local Python reader for a close-up of one garment tag. It returns symbol boxes, text lines, section-specific fabric percentages and warnings. **OCR and symbol detection both run locally once `model/` holds a Colab export.** The current model (`retrain-1`, mAP@50 0.73 on the held-out test split) is still early and not accurate enough to rely on. See [baseline results](docs/baseline.md). Weights are not committed to the repository.
 
 ## Start in Colab
 
@@ -15,24 +15,26 @@ Set `ACTION` to `preview` to check the data on a CPU without training. The noteb
 
 ## Models and photos
 
-Git holds the code, docs and photo credits. The larger files are attached to the release [`models-2026-12-23`](https://github.com/mricardo888/laundrylabels/releases/tag/models-2026-12-23):
+Git holds the code, docs and photo credits. The larger files are attached to two releases:
 
-| File | Contents | Extract to |
-|---|---|---|
-| `bundled-model.zip` | The model the package ships (float16) | `src/carelabel_reader/assets/` |
-| `model.zip`, `model-v2.zip`, `model-v1.zip` | Third (current), second and first baselines (float32) | the project folder |
-| `carelabel_reader-0.1.0-py3-none-any.whl` | Ready to install, model included | |
-| `data.zip` | Web test photos, annotated results and the synthetic smoke set | the project folder |
-| `web-photos.zip` | The web photos packed for the Colab notebook | keep zipped, in `data/` |
+| Release | File | Contents | Extract to |
+|---|---|---|---|
+| [`retrain-1`](https://github.com/mricardo888/laundrylabels/releases/tag/retrain-1) (current) | `bundled-model.zip` | The model the package ships (float16) | `src/carelabel_reader/assets/` |
+| | `carelabel_reader-0.1.0-py3-none-any.whl` | Ready to install, model included | |
+| [`models-2026-12-23`](https://github.com/mricardo888/laundrylabels/releases/tag/models-2026-12-23) | `model.zip`, `model-v2.zip`, `model-v1.zip` | Third, second and first baselines (float32) | the project folder |
+| | `data.zip` | Web test photos, annotated results and the synthetic smoke set | the project folder |
+| | `web-photos.zip` | The web photos packed for the Colab notebook | keep zipped, in `data/` |
+
+The older release also has its own `bundled-model.zip` and wheel, with the previous model.
 
 After cloning, the reader needs the bundled model:
 
 ```sh
-gh release download models-2026-12-23 --pattern bundled-model.zip
+gh release download retrain-1 --pattern bundled-model.zip
 unzip -o bundled-model.zip -d src/carelabel_reader/assets
 ```
 
-The web photos belong to their photographers, and some licenses forbid commercial use or changes (see [`sources.json`](data/realworld/sources.json)). Remove `data.zip` and `web-photos.zip` from the release before making this repository public.
+The web photos belong to their photographers, and some licenses forbid commercial use or changes (see [`sources.json`](data/realworld/sources.json)). Remove `data.zip` and `web-photos.zip` from the `models-2026-12-23` release before making this repository public.
 
 ## Use on a computer
 
@@ -77,7 +79,7 @@ Coordinates refer to the upright image after EXIF rotation. `care` groups the de
 |---|---|
 | `care_missing:<categories>` | Symbols were found, but none for these categories. The label may not print them, or the model missed them. |
 | `care_conflict:<category>` | Both a prohibition and a permission were detected in one category, such as bleach and do not bleach. |
-| `wash_temperature_conflict:<detected>:<printed>` | The tub's printed number contradicts the detected temperature. The symbol becomes `wash_unknown`; the reader never picks one. |
+| `wash_temperature_conflict:<detected>:<printed>` | The tub's printed number, read from the text lines or by looking inside the tub, contradicts the detected temperature. The symbol becomes `wash_unknown`; the reader never picks one. |
 | `ambiguous_symbol`, `conflicting_symbols` | A box scored above the threshold for two classes, or overlapping boxes disagree. Those boxes are dropped. |
 | `full_image_box_ignored` | A low-confidence box covering the whole image was dropped. Real symbols rarely fill the frame. |
 | `no_symbols_detected`, `no_text_detected`, `low_text_confidence` | Nothing found, or OCR confidence below 0.8. |
@@ -107,7 +109,7 @@ For a real export, replace `--synthetic 64` with `--archive WashingSymbols.zip` 
 
 ## Packaging
 
-The bundled weights are the third baseline with float16 weight storage (`model-fp16/`; `model/` holds the float32 original). To ship a newer Colab export, copy **both** `symbols.onnx` and `symbols.json` into `src/carelabel_reader/assets/`, update `MODEL_CARD.md`, then build and test the wheel in a fresh environment with networking blocked:
+The bundled weights are run B of `retrain-1` in float16 (`model-v4/`). The previous model is kept in `model-fp16/` (float16) and `model/` (float32). To ship a newer Colab export, copy **both** `symbols.onnx` and `symbols.json` into `src/carelabel_reader/assets/`, update `MODEL_CARD.md`, then build and test the wheel in a fresh environment with networking blocked:
 
 ```sh
 uv build --wheel
@@ -119,4 +121,4 @@ The wheel is about 50 MB, well under [PyPI's default 100 MB file limit](https://
 python tools/shrink_model.py model/symbols.onnx model-fp16/symbols.onnx
 ```
 
-On the 219-image test split it scored the same as the float32 model (mAP@50 0.577 for both, 779 against 780 correct detections) at the same speed. Shrink and re-score any new model the same way before copying it into `assets/`. The distribution name is provisional, nothing has been published, and the model weights (`*.onnx`) are not committed to the repository. The training data is CC BY 4.0: keep the attribution in the model card.
+On the 219-image test split the third baseline scored the same as the float32 model (mAP@50 0.577 for both, 779 against 780 correct detections) at the same speed. Shrink and re-score any new model the same way before copying it into `assets/`. The distribution name is provisional, nothing has been published, and the model weights (`*.onnx`) are not committed to the repository. The training data is CC BY 4.0: keep the attribution in the model card.

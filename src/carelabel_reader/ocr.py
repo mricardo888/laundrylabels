@@ -5,7 +5,7 @@ from math import ceil, floor
 
 from PIL import Image
 
-from .types import Line
+from .types import Box, Line
 
 _MODELS = {
     "det_model_path": "ch_PP-OCRv4_det_infer.onnx",
@@ -59,6 +59,17 @@ class OCR:
             det_limit_type="max",
             det_limit_side_len=1600,
         )
+
+    def read_crop(self, image: Image.Image, box: Box) -> list[tuple[str, float]]:
+        """Recognize one short text in a known place, without searching for text first."""
+        left, top, right, bottom = map(round, box)
+        width, height = right - left, bottom - top
+        if min(width, height) < 8 or max(width, height) > 16 * min(width, height):
+            return []
+        found, _ = self._engine(
+            image.crop((left, top, right, bottom)), use_det=False, use_cls=False, use_rec=True
+        )
+        return [(text, float(score)) for text, score in found or []]
 
     def read(self, image: Image.Image) -> list[Line]:
         """Read orientation-corrected RGB pixels in the input coordinate space."""

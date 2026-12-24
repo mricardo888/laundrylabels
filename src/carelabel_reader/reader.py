@@ -54,7 +54,9 @@ class Reader:
 
         symbols, flags = self.detector.detect(image) if self.detector else ([], ["ocr_only"])
         lines = self.ocr.read(image)
-        symbols, conflicts = check_wash_temperature(symbols, lines)
+        symbols, conflicts = check_wash_temperature(
+            symbols, lines, lambda box: self.ocr.read_crop(image, box)
+        )
         flags.extend(conflicts)
         if self.detector:
             flags.extend(care_warnings(symbols))

@@ -35,6 +35,29 @@ def test_first_scan_and_reuse_without_network(monkeypatch, tmp_path):
     assert engine.read(Image.new("RGB", (320, 240), "white")) == []
 
 
+def test_reader_looks_inside_the_tub(monkeypatch):
+    from carelabel_reader import Reader
+    from carelabel_reader.types import Symbol
+
+    image = Image.new("RGB", (400, 400), "white")
+    draw = ImageDraw.Draw(image)
+    draw.line([(100, 100), (120, 240), (280, 240), (300, 100)], fill="black", width=6)
+    draw.text((165, 130), "50", font=ImageFont.load_default(size=60), fill="black")
+    reader = Reader(ocr_only=True)
+    assert any("50" in text for text, _ in reader.ocr.read_crop(image, (124, 128, 276, 201)))
+    assert reader.ocr.read_crop(image, (100, 100, 104, 200)) == []
+
+    class Detects90:
+        def detect(self, image):
+            return [Symbol("wash_90", 0.7, (100, 100, 300, 240))], []
+
+    reader.detector = Detects90()
+    monkeypatch.setattr(reader.ocr, "read", lambda image: [])  # the full-photo search found nothing
+    result = reader.read(image)
+    assert result.symbols[0].id == "wash_unknown"
+    assert "wash_temperature_conflict:90:50" in result.warnings
+
+
 def test_missing_ocr_asset(monkeypatch, tmp_path):
     monkeypatch.setattr(ocr, "files", lambda _: tmp_path)
     with pytest.raises(FileNotFoundError, match="Reinstall rapidocr-onnxruntime"):

@@ -119,7 +119,7 @@ Installed in `model/` (the first model is kept in `model-v1/`). Both run on the 
 
 The synthetic images are computer-drawn, unlike the training photos, so they test generalization rather than real-photo accuracy. A missed symbol still produces no warning.
 
-## Third baseline: `clean2-roboflow-baseline-gpu` (2026-12-20) — current model
+## Third baseline: `clean2-roboflow-baseline-gpu` (2026-12-20)
 
 A100 40 GB, 25 epochs before early stopping (best at epoch 20), 15.5 minutes, about 2.5 compute units at 9.6 an hour. The importer turned 174 sideways screenshots upright and merged duplicate uploads, so 33 images were skipped instead of 269: 1,440 training and 447 validation images. Model archive SHA-256: `47f3678ae17e28bf499272fdbadf356f0f55f35564b0c62b71a9155516d7f02d`. Installed in `model/`; the second model is kept in `model-v2/`, the first in `model-v1/`.
 
@@ -203,3 +203,50 @@ Test split rebuilt locally from the public dataset (219 images, 1,150 boxes afte
 | Second model (reference) | 0.564 | 0.409 | 746 | 102 | 302 | 182 |
 
 Per-class AP differs by at most 0.004 except `wash_90` (0.793 against 0.819, 3 test boxes are enough to move it). On 80 local images, 78 gave identical detections; one detection at 0.501 fell just below the 0.5 threshold, and one box shifted slightly. The local rebuild agrees with the Colab run (third model 0.577 against 0.578; second 0.564 against 0.558).
+
+## Fourth model: `retrain-1` (2026-12-24) — current model
+
+One automatic notebook run on an A100 40 GB, 1.2 training hours in total. Both runs use RF-DETR Nano with augmentation and the same 447 validation images.
+
+| | Data | Epochs (best) | Time | Validation mAP@50–95 |
+|---|---|---|---|---|
+| Run A | 1,440 real images | 53 (42) | 33 min | 0.381 |
+| **Run B (chosen)** | the same, plus 360 drawn labels | 55 (43) | 38 min | **0.393** |
+
+B beat A by more than 0.01, so run C (RF-DETR Small) was skipped.
+
+Test split (213 images, 1,096 boxes), against the third model's scores from its own Colab run on the same split:
+
+| | mAP@50 | mAP@50–95 | Correct at 0.5 | Wrong class | Missed | Extra |
+|---|---|---|---|---|---|---|
+| Third (current) | 0.578 | 0.425 | 753 (69%) | 103 | 240 | 176 |
+| Run A | 0.714 | 0.525 | 846 (77%) | 66 | 184 | 188 |
+| **Run B, float16 (candidate)** | **0.727** | **0.521** | **872 (80%)** | **56** | **168** | **166** |
+
+AP@50–95 per class (third, run A, candidate): bleach 0.206 / 0.504 / 0.434 · do_not_bleach 0.573 / 0.633 / 0.614 · do_not_dry_clean 0.442 / 0.544 / 0.547 · do_not_iron 0.292 / 0.436 / 0.462 · do_not_tumble_dry 0.489 / 0.598 / 0.595 · do_not_wash 0.232 / 0.279 / 0.347 · dry_clean 0.601 / 0.625 / 0.618 · dry_method 0.289 / 0.378 / 0.357 · hand_wash 0.307 / 0.386 / 0.430 · iron_high 0.399 / 0.625 / 0.469 · iron_low 0.415 / 0.461 / 0.489 · iron_medium 0.521 / 0.577 / 0.599 · tumble_dry 0.447 / 0.592 / 0.576 · wash_30 0.422 / 0.507 / 0.511 · wash_40 0.247 / 0.292 / 0.348 · wash_50 0.552 / 0.670 / 0.682 · wash_60 0.434 / 0.480 / 0.447 · wash_90 0.787 / 0.860 / 0.853
+
+The candidate beats the third model in all 18 classes. Most of the gain is already in run A, so it comes from augmentation and longer training. The drawn labels added a little overall, but bleach and iron_high score lower in B than in A. The weakest classes are now do_not_wash (0.35), wash_40 (0.35) and dry_method (0.36).
+
+The notebook reported NOT YET because it found neither the current model nor `web-photos.zip` in Drive, so the web photos were scored locally. Archive SHA-256: `53d2ae42dc124ef150af163a6b458274eefedc9209de0a4d742cb5907defc948`, extracted to `model-v4/`.
+
+### Web photos (42 photos, 128 symbols)
+
+| | Current | Candidate | Goal | |
+|---|---|---|---|---|
+| Correct (detector) | 78 | **93 (73%)** | 91 | met |
+| Wrong or false (detector) | 19 | **16** | at most 19 | met |
+| Wrong temperatures (detector) | 6 | 8 | at most 5 | **not met** |
+| Correct (full reader) | 78 | 93 | | |
+| Wrong or false (full reader) | 18 | 13 | | |
+| Wrong temperatures (full reader) | 5 | 6 | | |
+| Temperatures withheld (full reader) | 1 | 2 | | |
+
+The candidate gets 10 of 19 printed temperatures right (current: 8), but it also reports more tubs. Two of its errors are too hot: `rw01` 50 °C read as 90 °C, which the current model misses, and `rw36` 30 °C read as 40 °C.
+
+### Reading the number inside the tub (installed 2026-12-23)
+
+The candidate was installed together with a new check in `temperature.py`. If the text lines hold no number for a detected tub, the reader runs only the text recognizer on three crops of its inside. A clear, different temperature withholds the symbol, as before. In a trial over both models it agreed with 14 correct temperatures, contradicted none and contradicted 6 wrong ones.
+
+Full reader on the web photos: **93 of 128 correct, 3 withheld, 12 wrong or false, of which 5 wrong temperatures.** The check catches `rw01` (50 °C read as 90 °C). It costs about 0.02 s per photo, out of about 1.5 s. The wrong temperatures that remain are `rw24` (dots only), `rw35` (a size label), `rw36` (30 °C read as 40 °C, tilted), `rw38` (sideways and blurry) and `rw41` (the recognizer reads 40° as 406).
+
+The 64 synthetic smoke labels showed that the older text-line check withheld three correct 90 °C symbols, because the recognizer read an upside-down 90 as 06. Both checks now accept only real wash temperatures (20, 30, 40, 50, 60, 70, 90, 95). With that fix the full reader gets 299 of the 305 smoke symbols right. That score is not independent, since run B was trained on similar drawn labels.
