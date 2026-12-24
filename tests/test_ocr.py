@@ -1,6 +1,7 @@
 """CPU inference on local model assets and a synthetic English label."""
 
 import socket
+from types import SimpleNamespace
 
 import pytest
 from PIL import Image, ImageDraw, ImageFont
@@ -46,6 +47,8 @@ def test_reader_looks_inside_the_tub(monkeypatch):
     reader = Reader(ocr_only=True)
     assert any("50" in text for text, _ in reader.ocr.read_crop(image, (124, 128, 276, 201)))
     assert reader.ocr.read_crop(image, (100, 100, 104, 200)) == []
+    # Reading a crop must not switch off text search for the next photo.
+    assert any("50" in line.text for line in reader.ocr.read(image))
 
     class Detects90:
         def detect(self, image):
@@ -60,20 +63,21 @@ def test_reader_looks_inside_the_tub(monkeypatch):
 
 def test_missing_ocr_asset(monkeypatch, tmp_path):
     monkeypatch.setattr(ocr, "files", lambda _: tmp_path)
-    with pytest.raises(FileNotFoundError, match="Reinstall rapidocr-onnxruntime"):
+    with pytest.raises(FileNotFoundError, match="rapidocr"):
         ocr.OCR()
 
 
 def test_fragment_order_and_clipping():
     engine = object.__new__(ocr.OCR)
-    engine._engine = lambda image: (
-        [
-            ([[0, 70], [95, 69], [95, 99], [0, 102]], " LINING ", 0.85),
-            ([[50, 10], [121, 12], [122, 45], [50, 43]], "COTTON", 0.95),
-            ([[-1, 22], [42, 22], [42, 54], [-1, 54]], "80%", 0.9),
-            ([[2, 4]] * 4, "x", 0.5),
+    engine._engine = lambda image: SimpleNamespace(
+        boxes=[
+            [[0, 70], [95, 69], [95, 99], [0, 102]],
+            [[50, 10], [121, 12], [122, 45], [50, 43]],
+            [[-1, 22], [42, 22], [42, 54], [-1, 54]],
+            [[2, 4]] * 4,
         ],
-        [],
+        txts=(" LINING ", "COTTON", "80%", "x"),
+        scores=(0.85, 0.95, 0.9, 0.5),
     )
     lines = engine.read(Image.new("RGB", (120, 100)))
     assert [line.text for line in lines] == ["80%", "COTTON", "LINING"]

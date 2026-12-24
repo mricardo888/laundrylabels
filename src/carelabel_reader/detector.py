@@ -31,7 +31,7 @@ class Detector:
         if not (model.is_file() and config.is_file()):
             raise FileNotFoundError(
                 f"Expected symbols.onnx and symbols.json in {directory}. "
-                "Export your Colab run or use Reader(ocr_only=True)."
+                "Pass a folder that holds both files or use Reader(ocr_only=True)."
             )
         meta = json.loads(config.read_text())
         if meta["schema_version"] != 1:

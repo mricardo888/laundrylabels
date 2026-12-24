@@ -9,7 +9,7 @@
 
 On the dataset's held-out test split (213 images, 1,096 symbols, scored in Colab with these float16 weights): mAP@50 0.727, mAP@50–95 0.521; at the default 0.5 threshold, 872 correct (80%), 56 wrong class, 168 missed and 166 extra detections. Weakest classes: do not wash, 40 °C and drying method.
 
-On 42 openly licensed web photos checked by eye (23 with symbols, 19 without), the full reader gets 93 of 128 symbols right (73%), withholds 3 after a temperature conflict and makes 12 wrong or false detections. Five of those are wrong wash temperatures: three times 40 °C read as 30 °C, once 30 °C read as 40 °C, and once a size label read as a 30 °C tub. Most errors give no warning. Dots in place of numbers, blurry or sideways symbols and older Japanese and Korean symbols are weak spots.
+On 42 openly licensed web photos checked by eye (23 with symbols, 19 without), the full reader gets 93 of 128 symbols right (73%), withholds 5 after a temperature conflict and makes 10 wrong or false detections. Three of those are wrong wash temperatures: twice 40 °C read as 30 °C, and once a size label read as a 30 °C tub. Most errors give no warning. Dots in place of numbers, blurry or sideways symbols and older Japanese and Korean symbols are weak spots.
 
 ## Limits
 

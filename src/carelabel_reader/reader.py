@@ -36,7 +36,13 @@ class Reader:
     ocr_only=True skips symbol detection and reads only text and fiber composition.
     """
 
-    def __init__(self, model_dir: str | Path | None = None, *, ocr_only=False, threshold=None):
+    def __init__(
+        self,
+        model_dir: str | Path | None = None,
+        *,
+        ocr_only: bool = False,
+        threshold: float | None = None,
+    ) -> None:
         if ocr_only and (model_dir is not None or threshold is not None):
             raise ValueError("ocr_only cannot be combined with detector options")
         directory = Path(model_dir) if model_dir is not None else Path(__file__).parent / "assets"

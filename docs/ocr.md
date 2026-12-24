@@ -19,13 +19,13 @@ print(fibers, warnings)
 
 ## Installation and model provenance
 
-The runtime targets Python 3.10–3.12. The [rapidocr-onnxruntime 1.4.4 wheel](https://pypi.org/project/rapidocr-onnxruntime/1.4.4/) includes all three ONNX assets. Pip installs that wheel as a dependency. No OCR training, model cache, API key, or hosted inference service is required. The reader resolves the following files from the installed package's `models/` directory.
+The [rapidocr 3.10 wheel](https://pypi.org/project/rapidocr/) includes all three ONNX assets. Pip installs that wheel as a dependency. No OCR training, model cache, API key, or hosted inference service is required. The reader resolves the following files from the installed package's `models/` directory and passes their paths explicitly, so RapidOCR never downloads one. Other minor versions of rapidocr bundle different models, so the dependency is limited to 3.10.
 
 | Model | Task |
 |---|---|
-| `ch_PP-OCRv4_det_infer.onnx` | Locate printed text |
-| `ch_ppocr_mobile_v2.0_cls_infer.onnx` | Classify upright and upside-down line crops |
-| `ch_PP-OCRv4_rec_infer.onnx` | Read text with an embedded character dictionary |
+| `PP-OCRv6_det_small.onnx` | Locate printed text |
+| `ch_ppocr_mobile_v2.0_cls_mobile.onnx` | Classify upright and upside-down line crops |
+| `PP-OCRv6_rec_small.onnx` | Read text with an embedded character dictionary |
 
 [RapidOCR](https://github.com/RapidAI/RapidOCR) provides the CPU pipeline and ONNX conversions of [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) models. Both upstream projects list Apache-2.0. This project relies on the published dependency for the OCR assets. Preserve upstream licenses and applicable notices when repackaging dependencies for offline distribution.
 

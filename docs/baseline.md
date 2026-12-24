@@ -250,3 +250,16 @@ The candidate was installed together with a new check in `temperature.py`. If th
 Full reader on the web photos: **93 of 128 correct, 3 withheld, 12 wrong or false, of which 5 wrong temperatures.** The check catches `rw01` (50 °C read as 90 °C). It costs about 0.02 s per photo, out of about 1.5 s. The wrong temperatures that remain are `rw24` (dots only), `rw35` (a size label), `rw36` (30 °C read as 40 °C, tilted), `rw38` (sideways and blurry) and `rw41` (the recognizer reads 40° as 406).
 
 The 64 synthetic smoke labels showed that the older text-line check withheld three correct 90 °C symbols, because the recognizer read an upside-down 90 as 06. Both checks now accept only real wash temperatures (20, 30, 40, 50, 60, 70, 90, 95). With that fix the full reader gets 299 of the 305 smoke symbols right. That score is not independent, since run B was trained on similar drawn labels.
+
+### Newer text recognition (2026-12-24)
+
+The reader moved from `rapidocr-onnxruntime` 1.4.4 (PP-OCRv4) to `rapidocr` 3.10.1 (PP-OCRv6), because the old package does not support Python 3.13. The symbol model is unchanged. Full reader on the 42 web photos, both versions run on the same Mac:
+
+| | PP-OCRv4 | PP-OCRv6 |
+|---|---|---|
+| Correct | 93 of 128 | 93 of 128 |
+| Wrong or false | 12 | 10 |
+| of which wrong temperatures | 5 | 3 |
+| Temperatures withheld | 3 | 5 |
+
+The number check now also catches `rw36` (30 °C read as 40 °C) and `rw41` (40 °C read as 30 °C). The wrong temperatures that remain are `rw24` (dots only), `rw35` (a size label) and `rw38` (sideways and blurry). Fabric composition changed on five photos (`rw21`, `rw24`, `rw34`, `rw38`, `rw40`): each now has a fiber that was missing before, though `rw38` still lacks its 55% acrylic. On the 64 synthetic smoke labels, symbols and composition are identical.

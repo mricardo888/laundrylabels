@@ -8,20 +8,20 @@ from PIL import Image
 from .types import Box, Line
 
 _MODELS = {
-    "det_model_path": "ch_PP-OCRv4_det_infer.onnx",
-    "cls_model_path": "ch_ppocr_mobile_v2.0_cls_infer.onnx",
-    "rec_model_path": "ch_PP-OCRv4_rec_infer.onnx",
+    "Det.model_path": "PP-OCRv6_det_small.onnx",
+    "Cls.model_path": "ch_ppocr_mobile_v2.0_cls_mobile.onnx",
+    "Rec.model_path": "PP-OCRv6_rec_small.onnx",
 }
 
 
 def _model_paths() -> dict[str, str]:
-    directory = files("rapidocr_onnxruntime").joinpath("models")
+    directory = files("rapidocr").joinpath("models")
     paths = {}
     for key, filename in _MODELS.items():
         path = directory.joinpath(filename)
         if not path.is_file():
             raise FileNotFoundError(
-                f"Missing OCR asset {filename}. Reinstall rapidocr-onnxruntime==1.4.4."
+                f'Missing OCR asset {filename}. Reinstall with: pip install "rapidocr>=3.10.1,<3.11"'
             )
         paths[key] = str(path)
     return paths
@@ -43,22 +43,28 @@ def _reading_order(lines: list[Line]) -> list[Line]:
 
 
 class OCR:
-    """Load the three CPU sessions once and reuse them for each garment."""
+    """Load each CPU session on first use and reuse it for every garment."""
 
     def __init__(self) -> None:
         import onnxruntime as ort
 
         ort.disable_telemetry_events()
-        from rapidocr_onnxruntime import RapidOCR
+        from rapidocr import RapidOCR
 
-        self._engine = RapidOCR(
+        params = {
+            # Explicit paths to the bundled models, so RapidOCR never tries to download one.
             **_model_paths(),
-            intra_op_num_threads=2,
-            inter_op_num_threads=1,
+            "Global.log_level": "error",
+            "EngineConfig.onnxruntime.intra_op_num_threads": 2,
+            "EngineConfig.onnxruntime.inter_op_num_threads": 1,
             # Bound detection memory for narrow labels.
-            det_limit_type="max",
-            det_limit_side_len=1600,
-        )
+            "Det.limit_type": "max",
+            "Det.limit_side_len": 1600,
+        }
+        self._engine = RapidOCR(params=params)
+        # RapidOCR remembers use_det and use_cls from one call to the next, so crops get their own
+        # engine instead of switching detection off for the following photo.
+        self._recognizer = RapidOCR(params={**params, "Global.use_det": False, "Global.use_cls": False})
 
     def read_crop(self, image: Image.Image, box: Box) -> list[tuple[str, float]]:
         """Recognize one short text in a known place, without searching for text first."""
@@ -66,10 +72,10 @@ class OCR:
         width, height = right - left, bottom - top
         if min(width, height) < 8 or max(width, height) > 16 * min(width, height):
             return []
-        found, _ = self._engine(
-            image.crop((left, top, right, bottom)), use_det=False, use_cls=False, use_rec=True
-        )
-        return [(text, float(score)) for text, score in found or []]
+        found = self._recognizer(image.crop((left, top, right, bottom)))
+        if found.txts is None:
+            return []
+        return [(text, float(score)) for text, score in zip(found.txts, found.scores)]
 
     def read(self, image: Image.Image) -> list[Line]:
         """Read orientation-corrected RGB pixels in the input coordinate space."""
@@ -77,9 +83,11 @@ class OCR:
             image = image.convert("RGB")
         if min(image.size) < 16 or max(image.size) > 64 * min(image.size):
             return []
-        detections, _ = self._engine(image)
+        found = self._engine(image)
+        if found.boxes is None or found.txts is None:
+            return []
         lines = []
-        for quad, text, score in detections or []:
+        for quad, text, score in zip(found.boxes, found.txts, found.scores):
             x, y = zip(*quad)
             left, top = max(0, floor(min(x))), max(0, floor(min(y)))
             right = min(image.width, ceil(max(x)))

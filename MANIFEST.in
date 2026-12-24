@@ -1,0 +1,2 @@
+# The tests need training/ and tools/, which are only in the repository.
+prune tests
