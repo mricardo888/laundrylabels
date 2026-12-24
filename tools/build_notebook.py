@@ -197,7 +197,7 @@ def make():
     setup = book.cells[-1]
     setup.source = setup.source.replace("DETECT_FUNCTION", inspect.getsource(detect_tpu).rstrip())
     setup.source = setup.source.replace("STREAM_FUNCTION", inspect.getsource(stream).rstrip())
-    sources = {Path(name).name: (ROOT / name).read_text() for name in FILES}
+    sources = {Path(name).name: (ROOT / name).read_text(encoding="utf-8") for name in FILES}
     code(
         "#@title 3 · Embedded Python sources  /  expand to inspect\n"
         + "\n".join(
