@@ -7,6 +7,9 @@
 - The `carelabel` command now accepts multiple image paths and `--jsonl` (one JSON object per line, loading models once), and reports images too large to open safely as an error instead of a traceback.
 - Verified and documented that one `Reader` can be shared safely across threads; fixed static type annotations (`mypy`) across the package.
 - JSON files are read as UTF-8 on every system.
+- Sideways (90°/270°) and upside-down (180°) label photos are automatically turned upright before reading symbols and text, with boxes mapped back to the input image.
+- Fabric composition parsing now recognizes Japanese, Chinese and Korean fiber and section names (the bundled OCR reads Latin, Chinese and Japanese scripts), ignores `"exclusive of trim/decoration"` headings, and no longer warns `composition_ambiguous` when care-instruction prose mentions a fiber word without a percentage.
+- Wash-tub temperature checking normalizes Unicode `℃`, `℉` and fullwidth digits (so `70℉` is ignored as Fahrenheit and `４０℃` is checked as `40 °C`).
 
 ## 0.1.0a1 (2026-12-24)
 

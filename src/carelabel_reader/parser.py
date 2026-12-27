@@ -11,52 +11,52 @@ from .types import Fiber, Line
 # Names in each group resolve to the first spelling. Keep distinct materials
 # separate even when they can belong to a broader family (e.g. viscose, modal).
 _FIBERS = (
-    "cotton|coton|algodon|algodao|baumwolle|cotone",
-    "polyester|poliester|poliestere|pes",
-    "elastane|elastan|elasthane|elastano|spandex|lycra",
-    "nylon|nailon",
-    "polyamide|poliamida|poliammide",
-    "wool|laine|lana|wolle",
+    "cotton|coton|algodon|algodao|baumwolle|cotone|綿|棉|면",
+    "polyester|poliester|poliestere|pes|ポリエステル|聚酯纤维|聚酯纖維|涤纶|滌綸|폴리에스터|폴리에스테르",
+    "elastane|elastan|elasthane|elasthanne|elastano|spandex|lycra|氨纶|氨綸|彈性纖維",
+    "nylon|nailon|ナイロン|锦纶|錦綸|尼龙|尼龍|나일론",
+    "polyamide|poliamida|poliammide|ポリアミド|聚酰胺纤维|聚醯胺纖維|폴리아미드",
+    "wool|laine|lana|wolle|毛|ウール|羊毛|绵羊毛|綿羊毛|모|양모",
     "merino wool|merino",
-    "cashmere|cachemire",
-    "mohair",
-    "alpaca",
-    "angora",
-    "silk|soie|seta|seda|seide",
-    "linen|flax|lin|lino|leinen",
-    "viscose|viscosa",
-    "rayon",
-    "lyocell",
-    "modal",
+    "cashmere|cachemire|カシミヤ|カシミア|山羊绒|山羊絨|羊绒|羊絨|캐시미어",
+    "mohair|モヘヤ|モヘア|马海毛|馬海毛|모헤어",
+    "alpaca|アルパカ|羊驼毛|羊駝毛|알파카",
+    "angora|アンゴラ|兔毛|安哥拉兔毛|앙고라",
+    "silk|soie|seta|seda|seide|絹|シルク|桑蚕丝|桑蠶絲|蚕丝|蠶絲|真丝|真絲|견|실크",
+    "linen|flax|lin|lino|leinen|麻|亜麻|亞麻|亚麻|リネン|마|린넨",
+    "viscose|viscosa|ビスコース|粘纤|粘胶纤维|黏膠纖維|비스코스",
+    "rayon|レーヨン|人造丝|人造絲|嫘縈|레이온",
+    "lyocell|リヨセル|莱赛尔|萊賽爾|天丝|天絲|라이오셀",
+    "modal|モダール|莫代尔|莫代爾|모달",
     "bamboo",
-    "hemp",
-    "acrylic|acrylique|acrilico",
+    "hemp|ヘンプ|大麻|汉麻|漢麻",
+    "acrylic|acrylique|acrilico|アクリル|腈纶|腈綸|聚丙烯腈纤维|壓克力纖維|아크릴",
     "modacrylic",
-    "acetate",
-    "triacetate",
-    "polyurethane",
-    "polypropylene",
+    "acetate|アセテート|醋纤|醋酯纤维|醋酸纖維|아세테이트",
+    "triacetate|トリアセテート|三醋酯纤维|三醋酸纖維",
+    "polyurethane|ポリウレタン|聚氨酯纤维|聚氨酯彈性纖維|폴리우레탄",
+    "polypropylene|ポリプロピレン|丙纶|丙綸",
     "polyethylene",
     "aramid",
-    "cupro",
-    "down",
-    "feather|feathers",
+    "cupro|キュプラ|铜氨纤维|銅氨纖維",
+    "down|ダウン|羽绒|羽絨|鸭绒|鴨絨|鹅绒|鵝絨|다운",
+    "feather|feathers|フェザー|羽毛|깃털",
     "rubber",
-    "other fibers|other fibres",
+    "other fibers|other fibres|その他の繊維|その他|其他纤维|其他纖維|기타섬유",
 )
 _SECTIONS = (
-    "main|main fabric|body",
-    "shell|outer shell|outer fabric|outer|exterior",
-    "lining|inner lining|doublure|forro|futter",
-    "filling|fill|padding|insulation",
+    "main|main fabric|body|本体|身頃|主料|大身",
+    "shell|outer shell|outer fabric|outer|exterior|表地|表側|面料|表布|겉감",
+    "lining|inner lining|doublure|forro|futter|裏地|裏側|里料|裡布|内里|안감",
+    "filling|fill|padding|insulation|中わた|中綿|詰め物|詰物|填充物|填料|충전재",
     "sleeves|sleeve",
     "sleeve lining",
     "body lining",
-    "trim",
+    "trim|付属|装飾|辅料|配料",
     "collar",
-    "rib|ribbing",
+    "rib|ribbing|リブ部分|リブ|罗纹|羅紋",
     "pocket lining|pocketing",
-    "contrast",
+    "contrast|別布|配色|배색",
     "hood",
 )
 
@@ -76,8 +76,10 @@ _SECTION = _aliases(_SECTIONS)
 _NAMES = "|".join(sorted(_FIBER.keys() | _SECTION.keys(), key=len, reverse=True))
 _TOKEN = re.compile(
     r"(?P<percent>[-−+]?[0-9.,]+)\s*%"
+    r"|(?P<prose>(?<![a-z])exclusive of (?:trim|trimming|decoration|ornamentation|elastic)(?![a-z]))"
     rf"|(?P<name>(?<![a-z])(?:{_NAMES})(?![a-z]))"
-    r"|(?P<modifier>organic|recycled|pure|combed|virgin|certified|and)\b"
+    r"|(?P<modifier>(?<![a-z])(?:organic|recycled|pure|combed|virgin|certified|and)(?![a-z])"
+    r"|オーガニック|リサイクル|再生)"
     r"|(?P<other>\w+|%)"
 )
 
@@ -88,11 +90,17 @@ class _Token(NamedTuple):
     line: int
 
 
+def _strip_latin_accents(match: re.Match[str]) -> str:
+    return "".join(
+        c for c in unicodedata.normalize("NFD", match.group()) if not unicodedata.combining(c)
+    )
+
+
 def _normalize(text: str) -> str:
-    folded = unicodedata.normalize("NFKD", text.casefold())
-    unaccented = "".join(c for c in folded if not unicodedata.combining(c))
-    # The comma in "cotton,20%" separates fields. Keep numeric decimal commas.
-    return " ".join(re.sub(r"(?<=[a-z]),", " ", unaccented).split())
+    folded = unicodedata.normalize("NFKC", text).casefold()
+    unaccented = re.sub(r"[\u00c0-\u024f]+", _strip_latin_accents, folded)
+    # The comma in "cotton,20%" or "綿、20%" separates fields. Keep numeric decimal commas.
+    return " ".join(re.sub(r"(?<=[^\W\d_]),|、", " ", unaccented).split())
 
 
 def _pairs(tokens: list[_Token]) -> list[tuple[_Token, _Token]] | None:
@@ -107,15 +115,20 @@ def _pairs(tokens: list[_Token]) -> list[tuple[_Token, _Token]] | None:
     return pairs
 
 
-def _extract(tokens: list[_Token], section: str, warnings: list[str]) -> list[Fiber]:
+def _extract(
+    tokens: list[_Token], section: str, warnings: list[str], prose_lines: set[int]
+) -> list[Fiber]:
     # Prefer complete lines over connecting a stranded token to a valid next line.
     matches = []
     pending: list[_Token] = []
 
     def finish() -> None:
+        if not pending:
+            return
         pairs = _pairs(pending)
         if pairs is None:
-            warnings.append(f"composition_ambiguous:{section}")
+            if not all(t.kind == "fiber" and t.line in prose_lines for t in pending):
+                warnings.append(f"composition_ambiguous:{section}")
         else:
             matches.extend(pairs)
         pending.clear()
@@ -158,10 +171,11 @@ def parse_composition(lines: list[Line]) -> tuple[list[Fiber], list[str]]:
     by_section: dict[str, list[Fiber]] = {}
     warnings: list[str] = []
     tokens: list[_Token] = []
+    prose_lines: set[int] = set()
 
     def flush() -> None:
         if tokens:
-            items = _extract(tokens, section, warnings)
+            items = _extract(tokens, section, warnings, prose_lines)
             if items:
                 by_section.setdefault(section, []).extend(items)
             tokens.clear()
@@ -189,8 +203,13 @@ def parse_composition(lines: list[Line]) -> tuple[list[Fiber], list[str]]:
                     warnings.append(f"composition_invalid_percentage:{line_id}")
                 else:
                     tokens.append(_Token("percent", value, line_id))
+            elif kind == "prose":
+                prose_lines.add(line_id)
+                flush()
             else:
                 # Unrelated words or stray numbers must not join distant pairs.
+                if value != "%" and not re.fullmatch(r"[-−+]?[0-9.,]+", value):
+                    prose_lines.add(line_id)
                 flush()
                 if value == "%":
                     warnings.append(f"composition_invalid_percentage:{line_id}")

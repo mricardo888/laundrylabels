@@ -32,6 +32,6 @@ The [rapidocr 3.10 wheel](https://pypi.org/project/rapidocr/) includes all three
 ## Behavior and checks
 
 - Reuse one engine for multiple images. Keep the original resolution for OCR input. The text detector caps its longest side at 1,600 pixels before rounding its dimensions to model-compatible multiples.
-- Output uses top-to-bottom ordering, with overlapping fragments ordered left to right. Coordinates refer to the supplied image. A sideways tag or multiple columns may need manual rotation or cropping.
+- Output uses top-to-bottom ordering, with overlapping fragments ordered left to right. Coordinates refer to the supplied image. `Reader.read` automatically detects and corrects 90°/180°/270° rotated labels when readable text is present (mapping output boxes back to the input frame), whereas calling `OCR.read` directly reads the supplied orientation. The bundled recognition model covers Latin, Chinese and Japanese scripts (not Korean Hangul or Cyrillic).
 - Scores are recognition estimates. Cross-check percentages against the printed image, particularly on folded or faded tags. For blank or extremely narrow inputs, expect an empty list.
 - Run `python -m pytest tests/test_ocr.py` to check local model loading, synthetic text recognition with Python network calls blocked, blank-image behavior, missing assets and box ordering. A rendered text fixture exercises the software, without measuring accuracy on real garments.

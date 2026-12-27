@@ -38,7 +38,7 @@ carelabel --jsonl labels/*.jpg            # always JSON Lines, even for one file
 
 In JSON Lines mode, an unreadable photo produces `{"path": ..., "error": ...}` and exits with status 1 after reading the rest.
 
-Coordinates refer to the upright image after EXIF rotation. `care` groups the detected symbols into the five ISO 3758 categories. An empty category means nothing was detected there, which is never permission.
+Coordinates refer to the upright image after EXIF rotation. Sideways (90°/270°) and upside-down (180°) photos with readable text are automatically turned upright before reading symbols and text, with returned boxes mapped back to the input frame. `care` groups the detected symbols into the five ISO 3758 categories. An empty category means nothing was detected there, which is never permission.
 
 ## Symbols it knows
 
@@ -50,7 +50,7 @@ Coordinates refer to the upright image after EXIF rotation. `care` groups the de
 | Ironing | low, medium and high heat, do not iron |
 | Professional care | dry clean, do not dry clean |
 
-It does not read the bars under a symbol, the tumble dryer heat dots or the dry-cleaning letters. Dots in place of numbers, blurry or sideways symbols and older Japanese and Korean symbols are weak spots. Fabric names are matched in English first, with some common names in other languages.
+It does not read the bars under a symbol, the tumble dryer heat dots or the dry-cleaning letters. Dots in place of numbers, blurry or tilted symbols and older Japanese and Korean symbols are weak spots. Fabric names match English, major European languages, Japanese, Chinese and Korean (the bundled OCR model reads Latin, Chinese and Japanese scripts).
 
 ## Warnings
 

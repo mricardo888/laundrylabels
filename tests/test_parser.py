@@ -140,3 +140,59 @@ def test_compact_ocr_headings():
         ("lining", "polyester"),
     ]
     assert not warnings
+
+
+def test_cjk_fibers_sections_and_modifiers():
+    fibers, warnings = parse_composition(
+        lines(
+            "表地 ポリエステル 80% 綿 20%",
+            "裏地 キュプラ 100%",
+            "中綿 ダウン 90% フェザー 10%",
+        )
+    )
+    assert [(f.section, f.fiber, f.percent) for f in fibers] == [
+        ("shell", "polyester", 80.0),
+        ("shell", "cotton", 20.0),
+        ("lining", "cupro", 100.0),
+        ("filling", "down", 90.0),
+        ("filling", "feather", 10.0),
+    ]
+    assert not warnings
+
+    assert parse_composition(lines("再生ポリエステル100%")) == (
+        [Fiber("main", "polyester", 100.0, [1])],
+        [],
+    )
+
+    fibers, warnings = parse_composition(lines("面料：95%棉，5%氨纶", "里料 100%聚酯纤维"))
+    assert [(f.section, f.fiber, f.percent) for f in fibers] == [
+        ("shell", "cotton", 95.0),
+        ("shell", "elastane", 5.0),
+        ("lining", "polyester", 100.0),
+    ]
+    assert not warnings
+
+    fibers, warnings = parse_composition(lines("겉감 면 100%", "안감 폴리에스터 100%"))
+    assert [(f.section, f.fiber, f.percent) for f in fibers] == [
+        ("shell", "cotton", 100.0),
+        ("lining", "polyester", 100.0),
+    ]
+    assert not warnings
+
+
+def test_exclusive_of_trim_and_prose_do_not_warn():
+    assert parse_composition(lines("EXCLUSIVE OF TRIM", "100% COTTON")) == (
+        [Fiber("main", "cotton", 100.0, [2])],
+        [],
+    )
+    fibers, warnings = parse_composition(
+        lines("100% COTTON", "WASH COLD, IRON FACE DOWN", "毛羽立ちに注意")
+    )
+    assert fibers == [Fiber("main", "cotton", 100.0, [1])]
+    assert not warnings
+
+    # Real stranded tokens without prose words still trigger ambiguity warnings.
+    assert parse_composition(lines("100 COTTON")) == (
+        [],
+        ["composition_ambiguous:main", "composition_not_found"],
+    )

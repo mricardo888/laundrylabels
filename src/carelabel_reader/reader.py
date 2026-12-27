@@ -1,5 +1,6 @@
 """Reusable, local-only reader."""
 
+from dataclasses import replace
 from io import BytesIO
 from pathlib import Path
 
@@ -10,7 +11,7 @@ from .ocr import OCR
 from .parser import parse_composition
 from .symbols import CATEGORIES, category, prohibits
 from .temperature import check_wash_temperature
-from .types import Result, Symbol
+from .types import Box, Line, Result, Symbol
 
 
 def upright_rgb(image: Image.Image) -> Image.Image:
@@ -24,6 +25,19 @@ def upright_rgb(image: Image.Image) -> Image.Image:
     flat = Image.new("RGBA", image.size, "white")
     flat.alpha_composite(image.convert("RGBA"))
     return flat.convert("RGB")
+
+
+def unrotate_box(box: Box, transpose: Image.Transpose, size: tuple[int, int]) -> Box:
+    """Map a box from the rotated upright frame back to the input image's (width, height)."""
+    width, height = size
+    x1, y1, x2, y2 = box
+    if transpose == Image.Transpose.ROTATE_90:
+        return (width - y2, x1, width - y1, x2)
+    if transpose == Image.Transpose.ROTATE_180:
+        return (width - x2, height - y2, width - x1, height - y1)
+    if transpose == Image.Transpose.ROTATE_270:
+        return (y1, height - x2, y2, height - x1)
+    return box
 
 
 def care_warnings(symbols: list[Symbol]) -> list[str]:
@@ -71,11 +85,27 @@ class Reader:
             with Image.open(BytesIO(source) if isinstance(source, bytes) else source) as handle:
                 image = upright_rgb(handle)
 
-        symbols, flags = self.detector.detect(image) if self.detector else ([], ["ocr_only"])
         lines = self.ocr.read(image)
+        transpose = self.ocr.detect_rotation(image, lines)
+        if transpose is not None:
+            work = image.transpose(transpose)
+            lines = self.ocr.read(work)
+        else:
+            work = image
+
+        symbols, flags = self.detector.detect(work) if self.detector else ([], ["ocr_only"])
         symbols, conflicts = check_wash_temperature(
-            symbols, lines, lambda box: self.ocr.read_crop(image, box)
+            symbols, lines, lambda box: self.ocr.read_crop(work, box)
         )
+        if transpose is not None:
+            symbols = [
+                replace(s, box_xyxy=unrotate_box(s.box_xyxy, transpose, image.size))
+                for s in symbols
+            ]
+            lines = [
+                Line(line.text, line.score, unrotate_box(line.box_xyxy, transpose, image.size))
+                for line in lines
+            ]
         flags.extend(conflicts)
         if self.detector:
             flags.extend(care_warnings(symbols))

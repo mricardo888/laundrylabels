@@ -81,3 +81,14 @@ def test_printed_95_still_conflicts_with_other_temperatures():
     assert symbol.id == "wash_unknown" and warnings == ["wash_temperature_conflict:60:95"]
     symbol, warnings = check("95 60", name="wash_90")
     assert symbol.id == "wash_unknown" and warnings == ["wash_temperature_conflict:90:60"]
+
+
+def test_unicode_degree_units_and_fullwidth_digits():
+    assert check("４０℃", name="wash_40") == (Symbol("wash_40", 0.59, TUB), [])
+    assert check("70℉", name="wash_40") == (Symbol("wash_40", 0.59, TUB), [])
+    symbol, warnings = check("３０℃", name="wash_40")
+    assert symbol.id == "wash_unknown" and warnings == ["wash_temperature_conflict:40:30"]
+    assert look([("３０℃", 0.92)], name="wash_40")[:2] == (
+        "wash_unknown",
+        ["wash_temperature_conflict:40:30"],
+    )

@@ -26,7 +26,7 @@ Each fiber carries one-based `line_ids` for its name and percentage. Use these I
 
 - A section heading applies until the next recognized heading. Unheaded text uses `main`. Each section has its own 100% total.
 - A percentage must include a percent sign. Decimal commas and decimal points are accepted. A fiber and percentage can appear in either order or wrap onto neighboring lines.
-- Matching is English-first with a limited alias list. For example, spandex maps to elastane and algodón maps to cotton. Material qualifiers such as “organic” stay in the original text.
+- Matching covers English, major European languages, Japanese, Chinese and Korean fiber and section names (for example, `spandex` maps to `elastane`, `algodón` and `綿` map to `cotton`, and `表地` maps to `shell`). `"Exclusive of trim"` and similar care prose do not switch sections or warn as ambiguous. Material qualifiers such as "organic" and `再生` stay in the original text.
 - When complete blends repeat within a section and contain identical material and percentage pairs, the result keeps the first occurrence. The original lines preserve all repetitions.
 - The parser cannot reliably separate columns or distinguish unrecognized section headings. A total of 100% alone cannot verify the OCR. Check the label when a field matters.
 

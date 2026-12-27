@@ -1,6 +1,7 @@
 """Cross-check detected wash temperatures against the number OCR reads inside the tub."""
 
 import re
+import unicodedata
 from collections.abc import Callable
 from dataclasses import replace
 
@@ -22,6 +23,11 @@ _MIN_SCORE = 0.6
 ReadCrop = Callable[[Region], list[tuple[str, float]]]
 
 
+def _celsius_numbers(text: str) -> list[str]:
+    # NFKC turns fullwidth digits, ℃ (U+2103) and ℉ (U+2109) into ASCII digits, °C and °F.
+    return [n for n in _CELSIUS.findall(unicodedata.normalize("NFKC", text)) if n in _PRINTED]
+
+
 def _numbers_in_tub(box: Box, read_crop: ReadCrop) -> set[str]:
     """Read the tub up close. Text search over the whole photo misses many of these small numbers."""
     x, y, right, bottom = box
@@ -31,8 +37,7 @@ def _numbers_in_tub(box: Box, read_crop: ReadCrop) -> set[str]:
         for a, b, c, d in _CROPS
         for text, score in read_crop((x + a * width, y + b * height, x + c * width, y + d * height))
         if score >= _MIN_SCORE
-        for number in _CELSIUS.findall(text)
-        if number in _PRINTED
+        for number in _celsius_numbers(text)
     }
 
 
@@ -61,8 +66,7 @@ def check_wash_temperature(
                 number
                 for line in lines
                 if _inside(line, symbol)
-                for number in _CELSIUS.findall(line.text)
-                if number in _PRINTED
+                for number in _celsius_numbers(line.text)
             }
             if not printed and read_crop is not None:
                 printed = _numbers_in_tub(symbol.box_xyxy, read_crop)

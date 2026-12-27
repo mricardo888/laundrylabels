@@ -204,3 +204,61 @@ def test_reader_can_be_shared_across_threads(tmp_path):
     with ThreadPoolExecutor(max_workers=4) as pool:
         results = [result.to_dict() for result in pool.map(shared.read, inputs)]
     assert results == expected
+
+
+def test_rotated_photos_are_read_upright_in_input_coordinates():
+    from importlib.resources import files
+
+    from carelabel_reader.reader import unrotate_box
+
+    orig = Image.new("RGB", (720, 540), "white")
+    target = (53, 110, 197, 263)
+    orig.paste("black", target)
+    for to_rot, fix in (
+        (Image.Transpose.ROTATE_90, Image.Transpose.ROTATE_270),
+        (Image.Transpose.ROTATE_180, Image.Transpose.ROTATE_180),
+        (Image.Transpose.ROTATE_270, Image.Transpose.ROTATE_90),
+    ):
+        rotated = orig.transpose(to_rot)
+        expected_box = Image.eval(rotated.convert("L"), lambda v: 255 - v).getbbox()
+        assert unrotate_box(target, fix, rotated.size) == expected_box
+
+    examples = Path(__file__).resolve().parents[1] / "examples"
+    ocr_reader = Reader(ocr_only=True)
+    comp = Image.open(examples / "composition.png")
+    for angle in (
+        Image.Transpose.ROTATE_90,
+        Image.Transpose.ROTATE_180,
+        Image.Transpose.ROTATE_270,
+    ):
+        rotated = comp.transpose(angle)
+        result = ocr_reader.read(rotated)
+        assert [(f.section, f.fiber, f.percent) for f in result.composition] == [
+            ("shell", "cotton", 80.0),
+            ("shell", "polyester", 20.0),
+            ("lining", "cotton", 100.0),
+        ]
+        for line in result.lines:
+            x1, y1, x2, y2 = line.box_xyxy
+            assert 0 <= x1 < x2 <= rotated.width and 0 <= y1 < y2 <= rotated.height
+
+    if files("carelabel_reader").joinpath("assets/symbols.onnx").is_file():
+        full_reader = Reader()
+        tag = Image.open(examples / "synthetic-tag.jpg")
+        for angle in (
+            Image.Transpose.ROTATE_90,
+            Image.Transpose.ROTATE_180,
+            Image.Transpose.ROTATE_270,
+        ):
+            rotated = tag.transpose(angle)
+            result = full_reader.read(rotated)
+            assert [s for group in result.care.values() for s in group] == [
+                "wash_30",
+                "bleach",
+                "tumble_dry",
+                "iron_low",
+                "dry_clean",
+            ]
+            for symbol in result.symbols:
+                x1, y1, x2, y2 = symbol.box_xyxy
+                assert 0 <= x1 < x2 <= rotated.width and 0 <= y1 < y2 <= rotated.height

@@ -19,6 +19,10 @@ class _FullOutput(_RecOutput, Protocol):
     boxes: Sequence[Sequence[Sequence[float]]] | None
 
 
+class _ClsOutput(Protocol):
+    cls_res: Sequence[tuple[str, float]] | None
+
+
 _MODELS = {
     "Det.model_path": "PP-OCRv6_det_small.onnx",
     "Cls.model_path": "ch_ppocr_mobile_v2.0_cls_mobile.onnx",
@@ -77,6 +81,48 @@ class OCR:
         # RapidOCR remembers use_det and use_cls from one call to the next, so crops get their own
         # engine instead of switching detection off for the following photo.
         self._recognizer = RapidOCR(params={**params, "Global.use_det": False, "Global.use_cls": False})
+        self._classifier = RapidOCR(params={**params, "Global.use_det": False, "Global.use_rec": False})
+
+    def detect_rotation(self, image: Image.Image, lines: list[Line]) -> Image.Transpose | None:
+        """Return the transpose needed to make a rotated label photo upright, or None."""
+        if not lines or getattr(self, "_classifier", None) is None:
+            return None
+        votes = {0: 0, 90: 0, 180: 0, 270: 0}
+        for line in lines:
+            clean = line.text.strip()
+            if len(clean) < 2:
+                continue
+            left, top, right, bottom = line.box_xyxy
+            width, height = right - left, bottom - top
+            if min(width, height) < 8 or max(width, height) < 2 * min(width, height):
+                continue
+            crop = image.crop((left, top, right, bottom))
+            tall = height > width
+            if tall:
+                crop = crop.transpose(Image.Transpose.ROTATE_90)
+            res = cast(_ClsOutput, self._classifier(crop))
+            if not res.cls_res:
+                continue
+            label, score = res.cls_res[0]
+            if float(score) < 0.8:
+                continue
+            inverted = "180" in str(label)
+            if not tall:
+                angle = 180 if inverted else 0
+            else:
+                angle = 270 if inverted else 90
+            votes[angle] += len(clean)
+        total = sum(votes.values())
+        if total < 3:
+            return None
+        best = max(votes, key=lambda k: votes[k])
+        if best == 0 or votes[best] < 0.7 * total:
+            return None
+        return {
+            90: Image.Transpose.ROTATE_90,
+            180: Image.Transpose.ROTATE_180,
+            270: Image.Transpose.ROTATE_270,
+        }[best]
 
     def read_crop(self, image: Image.Image, box: Region) -> list[tuple[str, float]]:
         """Recognize one short text in a known place, without searching for text first."""
