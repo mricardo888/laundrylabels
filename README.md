@@ -1,5 +1,10 @@
 # carelabel-reader
 
+[![PyPI](https://img.shields.io/pypi/v/carelabel-reader)](https://pypi.org/project/carelabel-reader/)
+[![Python versions](https://img.shields.io/pypi/pyversions/carelabel-reader)](https://pypi.org/project/carelabel-reader/)
+[![Tests](https://github.com/mricardo888/laundrylabels/actions/workflows/tests.yml/badge.svg)](https://github.com/mricardo888/laundrylabels/actions/workflows/tests.yml)
+[![License](https://img.shields.io/pypi/l/carelabel-reader)](LICENSE)
+
 Read a close-up photo of one garment care label in Python. It returns the care symbols, the printed text, the fabric percentages and warnings about anything doubtful. Everything runs locally on the CPU, with no network access and no API key.
 
 > **Do not rely on it alone to decide how to wash something.** On 42 web photos the reader got 93 of 128 symbols right (73%) and made 10 wrong or false detections, 3 of them wrong wash temperatures. Most errors give no warning. A missing symbol is never permission, so check the printed label.
