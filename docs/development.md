@@ -77,20 +77,24 @@ For a real export, replace `--synthetic 64` with `--archive WashingSymbols.zip` 
 
 The bundled weights are run B of `retrain-1` in float16 (`model-v4/`). The previous model is kept in `model-fp16/` (float16) and `model/` (float32).
 
-**To ship a newer Colab export,** copy both `symbols.onnx` and `symbols.json` into `src/carelabel_reader/assets/`, then update `MODEL_CARD.md`, including the SHA-256 of `symbols.onnx`. [`setup.py`](../setup.py) stops the build if the model is missing or does not match the card, because git does not hold the weights.
+**To ship a newer Colab export,** copy both `symbols.onnx` and `symbols.json` into `src/carelabel_reader/assets/`, then update `MODEL_CARD.md` (including the SHA-256 of `symbols.onnx`), upload a new `bundled-model.zip` release, and update the release tag (`retrain-1`) in `.github/workflows/tests.yml` and `.github/workflows/publish.yml`. [`setup.py`](../setup.py) stops the build if the model is missing or does not match the card, because git does not hold the weights.
 
-**To build a release:**
+**To publish a release:**
+
+One-time setup on PyPI: under `carelabel-reader` → Publishing → Add a GitHub trusted publisher with owner `mricardo888`, repository `laundrylabels`, workflow `publish.yml` and environment `pypi`.
 
 1. Set `__version__` in `src/carelabel_reader/__init__.py` and update `CHANGELOG.md`. PyPI never accepts the same version twice.
-2. Build and check, starting from an empty `dist/` so that no older wheel is uploaded:
+2. Commit and push to `main`, and wait for the `Tests` workflow to pass.
+3. Tag the commit and push the tag:
 
    ```sh
-   uv build
-   uvx twine check --strict dist/*
+   git tag v0.1.0
+   git push origin v0.1.0
    ```
 
-3. Install the wheel in a fresh environment with networking blocked, and read a photo.
-4. Upload to TestPyPI, install from there, then upload to PyPI.
+   `.github/workflows/publish.yml` checks that the tag matches `__version__`, builds the wheel and source archive, runs `ruff`, `twine check --strict`, `mypy src`, the CLI smoke read and `pytest` against the built wheel, and uploads both files to PyPI via trusted publishing (OIDC).
+
+**Manual fallback:** starting from an empty `dist/`, run `uv build` and `uvx twine check --strict dist/*`, test the wheel offline in a fresh environment, then upload with `twine`.
 
 The wheel is about 50 MB, under [PyPI's default 100 MB file limit](https://docs.pypi.org/project-management/storage-limits/), because `tools/shrink_model.py` stores the weights in float16 (computation stays float32), halving the 109 MB model:
 
