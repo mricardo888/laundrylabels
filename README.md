@@ -2,7 +2,7 @@
 
 Read a close-up photo of one garment care label in Python. It returns the care symbols, the printed text, the fabric percentages and warnings about anything doubtful. Everything runs locally on the CPU, with no network access and no API key.
 
-> **Alpha: do not rely on it alone to decide how to wash something.** On 42 web photos the reader got 93 of 128 symbols right (73%) and made 10 wrong or false detections, 3 of them wrong wash temperatures. Most errors give no warning. A missing symbol is never permission, so check the printed label.
+> **Do not rely on it alone to decide how to wash something.** On 42 web photos the reader got 93 of 128 symbols right (73%) and made 10 wrong or false detections, 3 of them wrong wash temperatures. Most errors give no warning. A missing symbol is never permission, so check the printed label.
 
 ## Install
 
