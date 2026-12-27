@@ -91,7 +91,7 @@ class LabelFixes:
     """Reviewed corrections for known bad source boxes, matched by image name, class and position."""
 
     def __init__(self, path=FIXES):
-        doc = json.loads(Path(path).read_text()) if path else {}
+        doc = json.loads(Path(path).read_text(encoding="utf-8")) if path else {}
         self.entries = doc.get("fixes", [])
         self.rotations = {}
         for item in doc.get("rotations", []):

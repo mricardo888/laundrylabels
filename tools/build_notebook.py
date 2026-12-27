@@ -268,8 +268,8 @@ def make():
     #@title 7 · Results
     if auto and not failed:
         import pandas as pd
-        summary = json.loads((folder / "summary.json").read_text())
-        results = json.loads((folder / "comparison.json").read_text())["results"]
+        summary = json.loads((folder / "summary.json").read_text(encoding="utf-8"))
+        results = json.loads((folder / "comparison.json").read_text(encoding="utf-8"))["results"]
         rows = {}
         for name, r in results.items():
             rows[name] = {"test mAP@50": r["mAP_50"], "test mAP@50-95": r["mAP_50_95"],

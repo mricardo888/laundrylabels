@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Photos with transparency, such as cut-out PNG or WebP labels, are placed on white before reading. Before, their transparent areas turned black and hid dark print.
+- The `carelabel` command reports an image too large to open safely as an error instead of a traceback.
+- JSON files are read as UTF-8 on every system.
+
 ## 0.1.0a1 (2026-12-24)
 
 First version prepared for PyPI.

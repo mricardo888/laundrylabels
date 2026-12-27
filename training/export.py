@@ -93,7 +93,7 @@ def convert(run: Path, output: Path, images: list[Path], threshold: float) -> No
     from PIL import Image, ImageOps
     from torchvision.transforms import functional as F
 
-    settings = json.loads((run / "run.json").read_text())
+    settings = json.loads((run / "run.json").read_text(encoding="utf-8"))
     classes, size = settings["classes"], settings["size"]
     checkpoint = run / "checkpoint_best_total.pth"
     kind = {"nano": "RFDETRNano", "small": "RFDETRSmall"}[settings.get("model", "nano")]

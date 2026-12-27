@@ -72,7 +72,7 @@ def load_split(archive: Path, split: str, fixes: LabelFixes | None):
 
 def load_prepared(folder: Path):
     """The same triples as load_split, from one split written by prepare.py."""
-    doc = json.loads((folder / "_annotations.coco.json").read_text())
+    doc = json.loads((folder / "_annotations.coco.json").read_text(encoding="utf-8"))
     names = {c["id"]: c["name"] for c in doc["categories"]}
     boxes = {}
     for ann in doc["annotations"]:
@@ -135,7 +135,7 @@ class Model:
                 meta, graph = json.loads(z.read("symbols.json")), z.read("symbols.onnx")
         else:
             meta, graph = (
-                json.loads((path / "symbols.json").read_text()),
+                json.loads((path / "symbols.json").read_text(encoding="utf-8")),
                 (path / "symbols.onnx").read_bytes(),
             )
         self.classes, self.size = meta["classes"], int(meta["size"])

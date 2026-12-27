@@ -2,6 +2,8 @@ import argparse
 import json
 import sys
 
+from PIL import Image
+
 from . import __version__
 from .reader import Reader
 
@@ -32,7 +34,7 @@ def main():
     try:
         reader = Reader(args.model_dir, ocr_only=args.ocr_only, threshold=args.threshold)
         print(to_json(reader.read(args.image).to_dict(), sys.stdout.encoding))
-    except (ValueError, OSError) as error:
+    except (ValueError, OSError, Image.DecompressionBombError) as error:
         parser.error(str(error))
 
 

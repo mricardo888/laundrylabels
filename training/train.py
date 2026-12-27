@@ -192,7 +192,7 @@ def resume_file(output: Path, resume: str | None, config: dict) -> str | None:
     if manifest.is_file():
         if not resume:
             raise ValueError("Existing run. Use --resume auto or choose a new --output directory.")
-        if json.loads(manifest.read_text()) != config:
+        if json.loads(manifest.read_text(encoding="utf-8")) != config:
             raise ValueError("Data, class map or training settings changed. Start a new run directory.")
         file = output / ("last.ckpt" if resume == "auto" else resume)
         if not file.is_file() or file.suffix != ".ckpt" or file.resolve().parent != output.resolve():

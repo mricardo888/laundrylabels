@@ -175,3 +175,17 @@ def test_thin_lines_survive_shrinking_like_in_evaluation(tmp_path):
     np.testing.assert_allclose(inputs[0], inputs[1], atol=1e-5)
     middle = inputs[0][0, 0, 16]
     assert middle.min() < middle.max() - 0.1  # the line still darkens its column
+
+
+def test_transparent_images_are_flattened_onto_white():
+    from carelabel_reader.reader import upright_rgb
+
+    # Transparent pixels hold black, as most editors save them. Dark print must stay visible.
+    pixels = np.zeros((4, 4, 4), np.uint8)
+    pixels[1, 1] = (0, 0, 0, 255)
+    for image in (Image.fromarray(pixels, "RGBA"), Image.fromarray(pixels, "RGBA").convert("PA")):
+        flat = np.asarray(upright_rgb(image))
+        assert flat.shape == (4, 4, 3)
+        assert flat[0, 0].tolist() == [255, 255, 255] and flat[1, 1].tolist() == [0, 0, 0]
+    opaque = Image.new("RGB", (4, 4), (10, 20, 30))
+    assert np.asarray(upright_rgb(opaque))[0, 0].tolist() == [10, 20, 30]

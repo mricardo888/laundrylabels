@@ -40,7 +40,7 @@ def batch_settings(device, setting, folder):
     """Return (batch, accumulation) for an effective batch of 16. A resumed run keeps its batch."""
     previous = Path(folder) / "run.json"
     if previous.is_file():
-        size = json.loads(previous.read_text())["batch"]
+        size = json.loads(previous.read_text(encoding="utf-8"))["batch"]
     elif setting == "auto":
         name = device.upper()
         size = 16 if any(gpu in name for gpu in ("A100", "H100")) else 8 if "L4" in name else 4
@@ -53,7 +53,7 @@ def batch_settings(device, setting, folder):
 
 def hours_used(folder: Path) -> float:
     reports = folder.glob("run-*/timing-*.json")
-    return sum(json.loads(p.read_text()).get("total_s", 0) for p in reports) / 3600
+    return sum(json.loads(p.read_text(encoding="utf-8")).get("total_s", 0) for p in reports) / 3600
 
 
 def bundle(source: Path, target: Path):
@@ -125,7 +125,7 @@ class Plan:
     def evaluate(self, output, models, *source):
         args = [part for name, path in models.items() for part in ("--model", f"{name}={path}")]
         self.call("evaluate.py", *source, *args, "--output", output)
-        return json.loads(Path(output).read_text())["results"]
+        return json.loads(Path(output).read_text(encoding="utf-8"))["results"]
 
     def zip_of(self, letter):
         return self.folder / f"run-{letter}" / "carelabel-model.zip"
@@ -167,7 +167,7 @@ class Plan:
             choice = self.folder / "run-c-recipe.json"
             if not choice.is_file():
                 choice.write_text(json.dumps({"recipe": best}) + "\n")
-            recipe = json.loads(choice.read_text())["recipe"]
+            recipe = json.loads(choice.read_text(encoding="utf-8"))["recipe"]
             try:
                 self.train(self.folder / "run-c", self.data(recipes[recipe]), model="small", **long)
                 done.append("c")

@@ -13,6 +13,19 @@ from .temperature import check_wash_temperature
 from .types import Result
 
 
+def upright_rgb(image: Image.Image) -> Image.Image:
+    """Apply the EXIF rotation and flatten any transparency onto white.
+
+    Transparent pixels usually hold black, so converting straight to RGB would hide dark print.
+    """
+    image = ImageOps.exif_transpose(image)
+    if not image.has_transparency_data:
+        return image.convert("RGB")
+    flat = Image.new("RGBA", image.size, "white")
+    flat.alpha_composite(image.convert("RGBA"))
+    return flat.convert("RGB")
+
+
 def care_warnings(symbols) -> list[str]:
     """Flag contradictions and gaps that a reader of the result should check on the label."""
     warnings = []
@@ -51,12 +64,12 @@ class Reader:
 
     def read(self, source: str | Path | bytes | Image.Image) -> Result:
         if isinstance(source, Image.Image):
-            image = ImageOps.exif_transpose(source).convert("RGB")
+            image = upright_rgb(source)
         else:
             if isinstance(source, str) and "://" in source:
                 raise ValueError("Pass a local path, bytes or a PIL image.")
             with Image.open(BytesIO(source) if isinstance(source, bytes) else source) as handle:
-                image = ImageOps.exif_transpose(handle).convert("RGB")
+                image = upright_rgb(handle)
 
         symbols, flags = self.detector.detect(image) if self.detector else ([], ["ocr_only"])
         lines = self.ocr.read(image)

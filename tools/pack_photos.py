@@ -65,7 +65,7 @@ def pack(source, output, detect):
     if not source.is_dir():
         raise NotADirectoryError(f"Not a folder: {source}")
     record = output / "packed.json"
-    packed = json.loads(record.read_text()) if record.is_file() else {}  # original SHA-256 -> new name
+    packed = json.loads(record.read_text(encoding="utf-8")) if record.is_file() else {}  # original SHA-256 -> new name
     used = Counter(own_tag(name) for name in packed.values())
     photos = sorted(
         p

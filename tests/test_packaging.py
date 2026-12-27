@@ -43,3 +43,21 @@ def test_output_is_escaped_only_when_the_terminal_needs_it():
     escaped = cli.to_json(result, "cp1252")
     escaped.encode("cp1252")
     assert json.loads(escaped) == result
+
+
+def test_oversized_image_is_a_usage_error(tmp_path, monkeypatch, capsys):
+    from PIL import Image
+
+    class Unloaded(carelabel_reader.Reader):
+        def __init__(self, *args, **kwargs):  # the image fails to open before any model is needed
+            pass
+
+    path = tmp_path / "huge.png"
+    Image.new("L", (64, 64)).save(path)
+    monkeypatch.setattr(Image, "MAX_IMAGE_PIXELS", 10)  # 4096 pixels is over twice the limit
+    monkeypatch.setattr(cli, "Reader", Unloaded)
+    monkeypatch.setattr(sys, "argv", ["carelabel", str(path)])
+    with pytest.raises(SystemExit) as stop:
+        cli.main()
+    assert stop.value.code == 2
+    assert "decompression bomb" in capsys.readouterr().err

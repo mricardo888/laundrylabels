@@ -33,7 +33,7 @@ class Detector:
                 f"Expected symbols.onnx and symbols.json in {directory}. "
                 "Pass a folder that holds both files or use Reader(ocr_only=True)."
             )
-        meta = json.loads(config.read_text())
+        meta = json.loads(config.read_text(encoding="utf-8"))
         if meta["schema_version"] != 1:
             raise ValueError("Unsupported detector schema version")
         self.names = meta["classes"]
