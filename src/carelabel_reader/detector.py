@@ -7,14 +7,14 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from .types import Symbol
+from .types import Box, Symbol
 
 FULL_IMAGE = 0.9  # share of the image area
 FULL_IMAGE_SCORE = 0.7
 
 
-def overlap(a, b):
-    def area(box):
+def overlap(a: Box, b: Box) -> float:
+    def area(box: Box) -> int:
         return (box[2] - box[0]) * (box[3] - box[1])
 
     common = max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(0, min(a[3], b[3]) - max(a[1], b[1]))
@@ -22,7 +22,7 @@ def overlap(a, b):
 
 
 class Detector:
-    def __init__(self, directory: Path, threshold=None):
+    def __init__(self, directory: Path, threshold: float | None = None) -> None:
         import onnxruntime as ort
 
         ort.disable_telemetry_events()
@@ -60,7 +60,7 @@ class Detector:
             str(model), sess_options=opts, providers=["CPUExecutionProvider"]
         )
 
-    def detect(self, image: Image.Image):
+    def detect(self, image: Image.Image) -> tuple[list[Symbol], list[str]]:
         # Pillow averages all source pixels when shrinking. OpenCV's linear mode skips most of them in
         # a large photo, which breaks up thin symbol lines. training/evaluate.py resizes the same way.
         small = image.convert("RGB").resize((self.size, self.size), Image.Resampling.BILINEAR)
@@ -79,7 +79,8 @@ class Detector:
         if not np.isfinite(boxes).all() or not np.isfinite(logits).all():
             raise ValueError("Nonfinite model output")
         scores = 1 / (1 + np.exp(-np.clip(logits[0, :, :-1], -80, 80)))
-        candidates, warnings = [], []
+        candidates: list[Symbol] = []
+        warnings: list[str] = []
         for (cx, cy, w, h), row in zip(boxes[0], scores):
             c = int(row.argmax())
             if row[c] < self.threshold:
@@ -101,7 +102,7 @@ class Detector:
                 continue
             candidates.append(Symbol(self.names[c], float(row[c]), box))
 
-        keep = []
+        keep: list[Symbol] = []
         for obj in sorted(candidates, key=lambda a: -a.score):
             matches = [
                 other

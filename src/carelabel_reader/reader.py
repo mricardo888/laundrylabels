@@ -10,7 +10,7 @@ from .ocr import OCR
 from .parser import parse_composition
 from .symbols import CATEGORIES, category, prohibits
 from .temperature import check_wash_temperature
-from .types import Result
+from .types import Result, Symbol
 
 
 def upright_rgb(image: Image.Image) -> Image.Image:
@@ -26,10 +26,10 @@ def upright_rgb(image: Image.Image) -> Image.Image:
     return flat.convert("RGB")
 
 
-def care_warnings(symbols) -> list[str]:
+def care_warnings(symbols: list[Symbol]) -> list[str]:
     """Flag contradictions and gaps that a reader of the result should check on the label."""
     warnings = []
-    groups = {}
+    groups: dict[str | None, set[str]] = {}
     for symbol in symbols:
         groups.setdefault(category(symbol.id), set()).add(symbol.id)
     for group in CATEGORIES:

@@ -1,11 +1,23 @@
 """In-process text detection and recognition with the installed RapidOCR models."""
 
+from collections.abc import Sequence
 from importlib.resources import files
 from math import ceil, floor
+from typing import Protocol, cast
 
 from PIL import Image
 
-from .types import Box, Line
+from .types import Line, Region
+
+
+class _RecOutput(Protocol):
+    txts: Sequence[str] | None
+    scores: Sequence[float] | None
+
+
+class _FullOutput(_RecOutput, Protocol):
+    boxes: Sequence[Sequence[Sequence[float]]] | None
+
 
 _MODELS = {
     "Det.model_path": "PP-OCRv6_det_small.onnx",
@@ -66,14 +78,14 @@ class OCR:
         # engine instead of switching detection off for the following photo.
         self._recognizer = RapidOCR(params={**params, "Global.use_det": False, "Global.use_cls": False})
 
-    def read_crop(self, image: Image.Image, box: Box) -> list[tuple[str, float]]:
+    def read_crop(self, image: Image.Image, box: Region) -> list[tuple[str, float]]:
         """Recognize one short text in a known place, without searching for text first."""
         left, top, right, bottom = map(round, box)
         width, height = right - left, bottom - top
         if min(width, height) < 8 or max(width, height) > 16 * min(width, height):
             return []
-        found = self._recognizer(image.crop((left, top, right, bottom)))
-        if found.txts is None:
+        found = cast(_RecOutput, self._recognizer(image.crop((left, top, right, bottom))))
+        if found.txts is None or found.scores is None:
             return []
         return [(text, float(score)) for text, score in zip(found.txts, found.scores)]
 
@@ -83,8 +95,8 @@ class OCR:
             image = image.convert("RGB")
         if min(image.size) < 16 or max(image.size) > 64 * min(image.size):
             return []
-        found = self._engine(image)
-        if found.boxes is None or found.txts is None:
+        found = cast(_FullOutput, self._engine(image))
+        if found.boxes is None or found.txts is None or found.scores is None:
             return []
         lines = []
         for quad, text, score in zip(found.boxes, found.txts, found.scores):
