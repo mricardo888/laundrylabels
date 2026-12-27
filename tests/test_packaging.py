@@ -61,3 +61,37 @@ def test_oversized_image_is_a_usage_error(tmp_path, monkeypatch, capsys):
         cli.main()
     assert stop.value.code == 2
     assert "decompression bomb" in capsys.readouterr().err
+
+
+def test_multiple_images_and_jsonl(monkeypatch, capsys):
+    created = 0
+
+    class StubReader:
+        def __init__(self, *args, **kwargs):
+            nonlocal created
+            created += 1
+
+        def read(self, path):
+            if path == "missing.jpg":
+                raise FileNotFoundError("No such file")
+            return carelabel_reader.Result([], [], [], [f"seen:{path}"])
+
+    monkeypatch.setattr(cli, "Reader", StubReader)
+
+    cli.main(["a.jpg", "b.jpg"])
+    lines = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
+    assert created == 1
+    assert [line["path"] for line in lines] == ["a.jpg", "b.jpg"]
+    assert all("care" in line for line in lines)
+
+    cli.main(["--jsonl", "single.jpg"])
+    out = capsys.readouterr().out.splitlines()
+    assert len(out) == 1
+    assert json.loads(out[0])["path"] == "single.jpg"
+
+    with pytest.raises(SystemExit) as stop:
+        cli.main(["good.jpg", "missing.jpg", "good2.jpg"])
+    assert stop.value.code == 1
+    lines = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
+    assert [line["path"] for line in lines] == ["good.jpg", "missing.jpg", "good2.jpg"]
+    assert "care" in lines[0] and "error" in lines[1] and "care" in lines[2]

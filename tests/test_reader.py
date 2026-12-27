@@ -189,3 +189,18 @@ def test_transparent_images_are_flattened_onto_white():
         assert flat[0, 0].tolist() == [255, 255, 255] and flat[1, 1].tolist() == [0, 0, 0]
     opaque = Image.new("RGB", (4, 4), (10, 20, 30))
     assert np.asarray(upright_rgb(opaque))[0, 0].tolist() == [10, 20, 30]
+
+
+def test_reader_can_be_shared_across_threads(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+
+    fixture_detector(tmp_path)
+    examples = Path(__file__).resolve().parents[1] / "examples"
+    paths = [examples / "composition.png", examples / "synthetic-tag.jpg"]
+    expected = [Reader(tmp_path).read(path).to_dict() for path in paths] * 4
+    inputs = paths * 4
+
+    shared = Reader(tmp_path)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = [result.to_dict() for result in pool.map(shared.read, inputs)]
+    assert results == expected

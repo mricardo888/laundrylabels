@@ -17,7 +17,7 @@ It works on Python 3.10 to 3.14. Python 3.15 is not supported yet, because `onnx
 ```python
 from carelabel_reader import Reader
 
-reader = Reader()                         # reuse it for repeated scans
+reader = Reader()                         # reuse it, including across threads
 result = reader.read("photo.jpg")         # path, bytes or a Pillow image
 print(result.care)         # {'washing': ['wash_30'], 'bleaching': ['bleach'], 'drying': ['tumble_dry'], ...}
 print(result.composition)  # fibers with section, percentage and supporting line numbers
@@ -25,14 +25,18 @@ print(result.warnings)     # read these before trusting the result
 print(result.to_dict())    # JSON-ready: symbols with boxes, care, lines, raw_text, composition, warnings
 ```
 
-`Reader(ocr_only=True)` reads only the text and fabric composition. `Reader(threshold=0.6)` keeps only symbols scored 0.6 or higher (the default is 0.5).
+One `Reader` is safe to share across threads; each ONNX session uses up to 2 CPU threads. `Reader(ocr_only=True)` reads only the text and fabric composition. `Reader(threshold=0.6)` keeps only symbols scored 0.6 or higher (the default is 0.5).
 
 From the command line, which prints JSON:
 
 ```sh
 carelabel photo.jpg
 carelabel --ocr-only photo.jpg
+carelabel a.jpg b.jpg                     # one JSON object per line, with "path"
+carelabel --jsonl labels/*.jpg            # always JSON Lines, even for one file
 ```
+
+In JSON Lines mode, an unreadable photo produces `{"path": ..., "error": ...}` and exits with status 1 after reading the rest.
 
 Coordinates refer to the upright image after EXIF rotation. `care` groups the detected symbols into the five ISO 3758 categories. An empty category means nothing was detected there, which is never permission.
 
@@ -40,7 +44,7 @@ Coordinates refer to the upright image after EXIF rotation. `care` groups the de
 
 | Category | Symbols |
 |---|---|
-| Washing | 30, 40, 50, 60 and 90 °C, hand wash, do not wash |
+| Washing | 30, 40, 50, 60 and 90/95 °C, hand wash, do not wash |
 | Bleaching | bleach, do not bleach |
 | Drying | tumble dry, do not tumble dry, other drying method |
 | Ironing | low, medium and high heat, do not iron |
