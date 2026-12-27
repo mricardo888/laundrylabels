@@ -5,6 +5,7 @@ from dataclasses import asdict, dataclass
 from .symbols import CATEGORIES, MEANINGS, category
 
 Box = tuple[int, int, int, int]
+Region = tuple[float, float, float, float]
 
 
 @dataclass
@@ -44,7 +45,7 @@ class Result:
     def care(self) -> dict[str, list[str]]:
         """Detected symbol IDs grouped by care category. An empty list means none was detected,
         which is not permission: the symbol may be missing from the label or missed by the model."""
-        grouped = {name: [] for name in CATEGORIES}
+        grouped: dict[str, list[str]] = {name: [] for name in CATEGORIES}
         for symbol in self.symbols:
             group = category(symbol.id)
             if group and symbol.id not in grouped[group]:

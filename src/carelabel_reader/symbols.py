@@ -3,8 +3,9 @@
 MEANINGS = {
     **{
         f"wash_{n}": f"Maximum wash temperature {n} °C. Check the bars for the cycle."
-        for n in (30, 40, 50, 60, 90)
+        for n in (30, 40, 50, 60)
     },
+    "wash_90": "Maximum wash temperature 90 or 95 °C. Check the printed number and bars.",
     # Not a detector class. The reader substitutes it when the tub and printed number disagree.
     "wash_unknown": "Wash symbol with conflicting temperature readings. Check the original label.",
     "hand_wash": "Hand wash. Check the printed temperature.",

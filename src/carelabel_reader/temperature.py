@@ -4,7 +4,7 @@ import re
 from collections.abc import Callable
 from dataclasses import replace
 
-from .types import Box, Line, Symbol
+from .types import Box, Line, Region, Symbol
 
 # A lone two-digit Celsius value. Fahrenheit equivalents are ignored.
 _CELSIUS = re.compile(r"(?<!\d)(\d{2})(?!\d)(?!\s*[°º]?\s*F)", re.IGNORECASE)
@@ -14,10 +14,12 @@ _CELSIUS = re.compile(r"(?<!\d)(\d{2})(?!\d)(?!\s*[°º]?\s*F)", re.IGNORECASE)
 _CROPS = ((0.12, 0.2, 0.88, 0.72), (0.15, 0.25, 0.85, 0.6), (0.12, 0.3, 0.88, 0.85))
 # Printed wash temperatures. OCR also produces others, such as 06 for an upside-down 90.
 _PRINTED = {"20", "30", "40", "50", "60", "70", "90", "95"}
+# wash_90 covers both 90 °C and ISO 3758 95 °C (6-dot) wash tubs.
+_AGREES = {"90": {"90", "95"}}
 _MIN_SCORE = 0.6
 
 # Reads the text in a box of the photo as (text, score) pairs.
-ReadCrop = Callable[[Box], list[tuple[str, float]]]
+ReadCrop = Callable[[Region], list[tuple[str, float]]]
 
 
 def _numbers_in_tub(box: Box, read_crop: ReadCrop) -> set[str]:
@@ -53,18 +55,20 @@ def check_wash_temperature(
     checked, warnings = [], []
     for symbol in symbols:
         match = re.fullmatch(r"wash_(\d+)", symbol.id)
-        printed = {
-            number
-            for line in lines
-            if match and _inside(line, symbol)
-            for number in _CELSIUS.findall(line.text)
-            if number in _PRINTED
-        }
-        if match and not printed and read_crop:
-            printed = _numbers_in_tub(symbol.box_xyxy, read_crop)
-        conflicts = sorted(printed - {match[1]}) if match else []
-        if conflicts:
-            warnings.append(f"wash_temperature_conflict:{match[1]}:{','.join(conflicts)}")
-            symbol = replace(symbol, id="wash_unknown")
+        if match is not None:
+            detected = match[1]
+            printed = {
+                number
+                for line in lines
+                if _inside(line, symbol)
+                for number in _CELSIUS.findall(line.text)
+                if number in _PRINTED
+            }
+            if not printed and read_crop is not None:
+                printed = _numbers_in_tub(symbol.box_xyxy, read_crop)
+            conflicts = sorted(printed - _AGREES.get(detected, {detected}))
+            if conflicts:
+                warnings.append(f"wash_temperature_conflict:{detected}:{','.join(conflicts)}")
+                symbol = replace(symbol, id="wash_unknown")
         checked.append(symbol)
     return checked, warnings

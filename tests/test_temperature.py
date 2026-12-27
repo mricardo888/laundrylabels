@@ -66,3 +66,18 @@ def test_agreeing_unsure_or_unlikely_reads_change_nothing(reads):
 def test_tub_is_only_read_when_needed():
     assert look([("50", 0.9)], lines=[Line("90", 0.96, INSIDE)]) == ("wash_90", [], [])
     assert look([("50", 0.9)], name="hand_wash") == ("hand_wash", [], [])
+
+
+@pytest.mark.parametrize("text", ["95", "95°C"])
+def test_printed_95_agrees_with_wash_90(text):
+    symbol, warnings = check(text, name="wash_90")
+    assert symbol.id == "wash_90" and not warnings
+    assert "95" in symbol.meaning
+    assert look([(text, 0.92)])[:2] == ("wash_90", [])
+
+
+def test_printed_95_still_conflicts_with_other_temperatures():
+    symbol, warnings = check("95", name="wash_60")
+    assert symbol.id == "wash_unknown" and warnings == ["wash_temperature_conflict:60:95"]
+    symbol, warnings = check("95 60", name="wash_90")
+    assert symbol.id == "wash_unknown" and warnings == ["wash_temperature_conflict:90:60"]

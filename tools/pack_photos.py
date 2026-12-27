@@ -17,11 +17,12 @@ import tempfile
 from collections import Counter
 from pathlib import Path
 
-from PIL import Image, ImageOps
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
+from carelabel_reader.reader import upright_rgb
 from training.prepare import CANONICAL, own_tag, reserved_for_test
 
 PHOTOS = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif"}
@@ -38,7 +39,7 @@ def slug(text):
 
 def pixels_only(image):
     """Upright RGB without metadata. Pillow would otherwise copy comments into the saved JPEG."""
-    rgb = ImageOps.exif_transpose(image).convert("RGB")
+    rgb = upright_rgb(image)
     rgb.info.clear()
     return rgb
 
@@ -83,7 +84,7 @@ def pack(source, output, detect):
         tag = slug("-".join(parts[:-1])) if len(parts) > 1 else slug(path.stem)
         try:
             image = open_photo(path)
-        except (OSError, subprocess.CalledProcessError) as error:
+        except (OSError, ValueError, Image.DecompressionBombError, subprocess.CalledProcessError) as error:
             problems.append(f"{path.name}: could not be opened ({type(error).__name__})")
             continue
         image.thumbnail((MAX_SIDE, MAX_SIDE), Image.Resampling.LANCZOS)

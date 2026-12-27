@@ -61,6 +61,27 @@ def test_reader_looks_inside_the_tub(monkeypatch):
     assert "wash_temperature_conflict:90:50" in result.warnings
 
 
+def test_reader_accepts_95_inside_wash_90_tub(monkeypatch):
+    from carelabel_reader import Reader
+    from carelabel_reader.types import Symbol
+
+    image = Image.new("RGB", (400, 400), "white")
+    draw = ImageDraw.Draw(image)
+    draw.line([(100, 100), (120, 240), (280, 240), (300, 100)], fill="black", width=6)
+    draw.text((165, 130), "95", font=ImageFont.load_default(size=60), fill="black")
+    reader = Reader(ocr_only=True)
+
+    class Detects90:
+        def detect(self, image):
+            return [Symbol("wash_90", 0.7, (100, 100, 300, 240))], []
+
+    reader.detector = Detects90()
+    monkeypatch.setattr(reader.ocr, "read", lambda image: [])
+    result = reader.read(image)
+    assert result.symbols[0].id == "wash_90"
+    assert not any(w.startswith("wash_temperature_conflict") for w in result.warnings)
+
+
 def test_missing_ocr_asset(monkeypatch, tmp_path):
     monkeypatch.setattr(ocr, "files", lambda _: tmp_path)
     with pytest.raises(FileNotFoundError, match="rapidocr"):

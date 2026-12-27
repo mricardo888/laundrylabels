@@ -166,6 +166,31 @@ def test_no_hidden_data_survives_packing(tmp_path):
         assert b"SECRET" not in path.read_bytes(), path.name
 
 
+def test_pack_flattens_transparency_and_skips_oversized_photo(tmp_path, monkeypatch):
+    photos = tmp_path / "photos"
+    photos.mkdir()
+    transparent = Image.new("RGBA", (600, 600), (0, 0, 0, 0))
+    transparent.paste((0, 0, 0, 255), (200, 200, 300, 300))
+    transparent.save(photos / "cutout.png")
+    picture(2, (600, 600)).save(photos / "huge.png")
+
+    real_open = Image.open
+
+    def open_with_limit(path, *args, **kwargs):
+        if str(path).endswith("huge.png"):
+            raise Image.DecompressionBombError("too many pixels")
+        return real_open(path, *args, **kwargs)
+
+    monkeypatch.setattr(Image, "open", open_with_limit)
+    report = pack(photos, tmp_path / "packed", find_symbol)
+    assert report["new_photos"] == 1
+    assert any("huge.png" in p and "DecompressionBombError" in p for p in report["problems"])
+    packed_image = next((tmp_path / "packed/batch-01").glob("*.jpg"))
+    with Image.open(packed_image) as image:
+        assert min(image.getpixel((10, 10))) > 240
+        assert max(image.getpixel((250, 250))) < 20
+
+
 @pytest.mark.skipif(not shutil.which("sips"), reason="HEIC conversion uses macOS")
 def test_iphone_heic(tmp_path):
     photos = tmp_path / "photos"
